@@ -170,15 +170,17 @@ footer{color:var(--mute);font-size:12px;padding:32px 0 20px;text-align:center}
 .bar .t b span{font:500 13px var(--sans);color:#cfc8b8;margin-left:6px}
 .bar button{flex:none;border:0;border-radius:12px;background:#e0b55c;color:#221803;font-weight:700;font-size:15px;padding:12px 16px;cursor:pointer}
 @media (max-width:520px){.pc{grid-template-columns:1fr}h1{font-size:27px}.tier span{font-size:11px}}
+.evl{font-size:11px;color:var(--mute);margin-top:6px;font-weight:600}
+@media (max-width:520px){.bar .t b span{display:block;margin-left:0}td.c{font-size:12px}}
 table.alt{width:100%;border-collapse:collapse;font-size:14px}table.alt td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}table.alt small{color:var(--mute)}table.alt a{font-size:13px}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="kicker">HONEYMOON · CES 2027</div>
-  <h1>去拉斯维加斯的五条路</h1>
-  <p>机票和住宿都算进去了。不多请假的话建议选<b>「折中」</b>：提前一晚到香港，12 月 31 日上午办身份证，连休 14 天。下面三步选完，底部会一直显示合计。</p>
-  <div class="now"><b>现在最急</b>　CES 2027 标准票目前还是每人 $149，11 月 30 日后涨到 $349；香港身份证登记也要先拿到预约名额。官方日期已在 11 月 25 日更新，机票和酒店价格快照仍是 11 月 22 日，打开订购页时请按实时价格确认。</div>
+  <h1>去拉斯维加斯的六条路</h1>
+  <p>机票和住宿都算进去了，方案都按两人在这趟登记香港身份证来排（他很可能也要登记，以签证通知书为准）。推荐<b>「多请 3 天假」</b>：12 月 29 日上午两人在湾仔登记，当晚飞美国；1 月 11 日她回程经香港本人领证，连休 16 天。下面三步选完，底部会一直显示合计。</p>
+  <div class="now"><b>12 月 5 日更新</b>　方案按「多请 3 天假」「多请 2 天假」「多请 1 天假」「不多请假」全部重算，从五条改成六条，都按两人在这趟登记香港身份证来排（他很可能也要登记，以签证通知书为准）。11 月的「折中」「最省」用的马尼拉转机已排除；12-28、1-2 的登记名额已满。机票和酒店改用 12 月 5 日的价格快照；票价会变，同一页两次加载能差几十镑，每张票、每家酒店下面的按钮打开的是实时价。</div>
   <svg class="route" viewBox="0 0 720 190" role="img" aria-label="上海和伦敦出发，香港会合，经洛杉矶到拉斯维加斯，再各自回家">
     <path d="M60 40 Q190 20 250 92" fill="none" stroke="#e58aa6" stroke-width="2" stroke-dasharray="5 5"/>
     <path d="M60 144 Q170 150 250 92" fill="none" stroke="#7fb0e6" stroke-width="2" stroke-dasharray="5 5"/>
@@ -195,105 +197,116 @@ table.alt{width:100%;border-collapse:collapse;font-size:14px}table.alt td{paddin
 
 <main class="wrap">
   <div class="step" id="s1"><i>1</i><h2>选怎么走</h2></div>
-  <p class="hint">右边是两人机票加住宿的合计，会跟着第 2 步的住宿档变。</p>
+  <p class="hint">右边是两人机票加住宿的合计，会跟着第 2 步的住宿档变。住宿按每晚「最低卖家–主要卖家」给范围。</p>
   <div class="plans" id="plans"></div>
 
   <div class="step" id="s2"><i>2</i><h2>选住哪一档</h2></div>
-  <p class="hint">三个城市各挑了一家，都是一间房两个人住。</p>
+  <p class="hint">香港和拉斯维加斯各挑了一家，都是一间房两个人住。</p>
   <div class="tiers" id="tiers"></div>
 
   <div class="step" id="s3"><i>3</i><h2>看明细，直接订</h2></div>
-  <p class="hint">每张机票、每家酒店下面都有实时查价和订购入口。页面总计按价格快照计算，打开入口后以当前价格为准。</p>
+  <p class="hint">每张机票、每家酒店下面都有实时查价和订购入口。页面总计按 12-05 价格快照计算，打开入口后以当前价格为准。</p>
   <div class="detail" id="detail"></div>
 
   <div class="step"><i>≡</i><h2>全部组合一眼看完</h2></div>
-  <p class="hint">两人机票加住宿合计，单位英镑。点一格就切换过去。绿色是最便宜的。</p>
+  <p class="hint">两人机票加住宿合计，单位英镑。点一格就切换过去。绿色是最便宜的。带 + 的另有还没查价的香港住宿。</p>
   <div class="box"><table id="matrix"></table></div>
+  <p class="hint" style="margin-top:10px">不再可行：11 月的「折中」「最省」（用的马尼拉转机已排除）；1-1 飞美国、回程才登记（他很可能也要登记，那样就办不成；以签证通知书为准）；他从伦敦直飞拉斯维加斯（他这趟也要先入境香港）；12-28、1-2 登记（已满）。</p>
 
   <div class="step"><i>?</i><h2>为什么越晚走机票越贵</h2></div>
-  <p class="hint">香港飞洛杉矶，单人单程最低价。12 月 26、27 日最便宜，但香港入境处 25–27 日不办公，办不了身份证。</p>
+  <p class="hint">香港出发去美国，单人单程，12-05 查到的价：12-29、12-30 是土耳其航空经伊斯坦布尔到洛杉矶；12-31、1-5 是 United 经洛杉矶到拉斯维加斯。12-28 和 1-2 的登记名额已满。</p>
   <div class="box"><div class="chart" id="chart"></div></div>
 
 
-  <div class="step" id="asia"><i>+</i><h2>另一条路：他 12 月开完会直接去亚洲</h2></div>
-  <p class="hint">他 12 月 12–13 日在亚特兰大开完会不回伦敦，先回上海住家里，中间去开一个会，12 月 30 日两人一起从上海去香港。从 12 月 30 日起和上面选的方案完全一样。</p>
-  <div class="box" style="margin-top:12px">
-   <div class="sec" style="margin-top:0">他的机票怎么变</div>
-   <div style="overflow-x:auto"><table class="alt"><tbody>
-   <tr><td><b>亚特兰大 → 上海，12-13</b><br><small>达美，西雅图转 4.5 小时，12-14 晚到。最便宜是 £818（加航+韩亚，多伦多、首尔两转，加拿大过境要另查签证）</small></td><td style="white-space:nowrap;text-align:right"><b>£1,083</b><br><a href="https://www.google.com/travel/flights?hl=zh-CN&curr=GBP&q=Flights%20to%20PVG%20from%20ATL%20on%202026-12-13%20one%20way%20economy" target="_blank" rel="noopener">查这段</a></td></tr><tr><td><b>上海 → 香港，12-30</b><br><small>国泰 CX381，和她同一班</small></td><td style="white-space:nowrap;text-align:right"><b>£246</b><br><a href="https://www.google.com/travel/flights?hl=zh-CN&curr=GBP&q=Flights%20to%20HKG%20from%20PVG%20on%202026-12-30%20one%20way%20economy" target="_blank" rel="noopener">查这段</a></td></tr>
-   <tr><td><b>合计</b><br><small>原来是亚特兰大→伦敦 £466 + 伦敦→香港 £476 = £942</small></td><td style="white-space:nowrap;text-align:right"><b>£1,329</b><br><small>多 £387</small></td></tr>
-   </tbody></table></div>
-   <p class="hint" style="margin:10px 0 0">多出的钱换来两周在上海，住家里不花钱。香港住宿不变，还是上面第 2 步选的那一晚或两晚。</p>
-   <div class="sec">能挂经费的会（都已在官网核对日期）</div>
-   <ul class="todo">
-    <li><b>深圳 MIIS 2026，12 月 18–20 日</b><span>港中深和深圳大数据研究院办的「信息科学中的数学问题」研讨会，离香港最近、最像样。学生早鸟 1,700 元（约 £194），11 月 30 日截止。上海往返深圳机票约 £57 + £95，会场附近四星酒店每晚 £45–60。 <a href="https://www.sribd.cn/MIIS2026/index.html" target="_blank" rel="noopener">官网</a></span></li>
-    <li><b>上海 IEEE PIC 2026，12 月 18–20 日</b><span>上海财经大学主办，有大模型和自然语言处理的议题。不交论文也能注册，1,600 元（约 £183），住家里。会的档次中等。 <a href="http://www.picconf.com/" target="_blank" rel="noopener">官网</a></span></li>
-    <li><b>香港：这段时间没有对口的会</b><span>12 月 13 日到 1 月 5 日，香港只有医疗信息、无线通信这类方向的会。最对口的是 NetSciX 2027（网络科学），但在 1 月 24–27 日，CES 之后。 <a href="https://netscix2027.github.io" target="_blank" rel="noopener">官网</a></span></li>
-   </ul>
-   <div class="sec">先确认这几件事</div>
-   <ul class="todo">
-    <li><b>订票前先拿到导师或经费负责人的书面同意</b><span>学校规定费用要事先批准，机票酒店要通过学校指定的旅行社订。带私人行程的出差，只报「纯公务路线」的票价，要留一份比价；私人那几天的住宿不报。</span></li>
-    <li><b>CES 没有学生票</b><span>它是行业展会，只能以行业交流的理由申请。同期在拉斯维加斯有学术会 IEEE ICCE 2027（1 月 8–11 日），论文已截止，学生注册 475–610 美元，挂它更容易说得通。 <a href="https://icce.org/2027/" target="_blank" rel="noopener">官网</a></span></li>
-    <li><b>也可以从亚特兰大直飞香港</b><span>他有香港高才通签注，进出香港和停留都不受 7 天过境限制。12 月 13 日亚特兰大→香港约 £938（阿拉斯加+国泰，转西雅图、东京），住香港，坐高铁约半小时去深圳开会。不回上海的话机票比原方案还便宜一点，但香港要多住两周。 <a href="https://www.google.com/travel/flights?hl=zh-CN&curr=GBP&q=Flights%20to%20HKG%20from%20ATL%20on%202026-12-13%20one%20way%20economy" target="_blank" rel="noopener">查这段</a></span></li>
-   </ul>
-  </div>
   <div id="essWrap"></div>
 
   <div class="step"><i>!</i><h2>下单前先做这几件事</h2></div>
   <div class="box" style="margin-top:12px"><ul class="todo">
-    <li><b>先约身份证。</b>现在直接打开香港入境处预约系统，先拿到 12 月 28 日或 31 日的实际名额，再买去香港的票。</li>
-    <li><b>这趟领不到证。</b>登记后大约 5 个工作日才能领，要另去一次香港。</li>
-    <li><b>核对转机资格。</b>马尼拉过夜、温哥华转机，用大陆护照是否可行还没逐项核实。回程不放心就选美航经达拉斯。</li>
-    <li><b>每段机票都是单独的票。</b>前一段晚点，后一段不负责；行李要自己取出来再托运。</li>
+    <li><b>先约身份证。</b>两人在 <a href="https://www.gov.hk/icbooking" target="_blank" rel="noopener">www.gov.hk/icbooking</a> 约登记名额（推荐方案是 12-29 上午湾仔，将军澳、元朗备选），约到再买去香港的票。</li>
+    <li><b>想好谁领证。</b>推荐方案是她 1-11 回程本人领两张证；他的证由她代领，登记当天就要告诉登记主任并填 ID678。</li>
+    <li><b>洛杉矶留够时间。</b>两张票衔接的话，要过移民、提行李、重新托运，留 4 小时以上。</li>
+    <li><b>每段机票都是单独的票，</b>除非写了「同一张票」。前一段晚点，后一段不负责；行李要自己取出来再托运。</li>
     <li><b>酒店先订可免费取消的。</b>拉斯维加斯的酒店到店还要另收度假村费，页面上的每晚价格不一定含税费，以结算页为准。</li>
+    <li><b>页面没算的钱。</b>所有方案都没算：行李费、保险、CES 胸卡、当地交通、英国境内去机场的交通。</li>
   </ul></div>
 </main>
-<footer class="wrap">官方 CES、香港入境和交通信息更新于 2026-11-25。页面合计使用 2026-11-22 的机票和酒店价格快照，点击每段下面的实时查价入口后请按当前总价核对；1 英镑 ≈ 8.76 元。<br>酒店 Booking、机票携程和 Google 查询入口都可以直接打开，最终税费、行李费、度假村费和退改规则以结算页为准。</footer>
+<footer class="wrap">机票价格快照：2026-12-05 22:50–23:00 UTC（Google Flights，经济舱，含税，英镑）。酒店：2026-12-05 21:55–22:10 UTC（Google Hotels，两人一间房，每晚「最低卖家–主要卖家」）。1 英镑 ≈ 8.758 元（汇率未更新）。CES 日程、胸卡和班车信息沿用 2026-11-25 的核对。票价会变，同一页两次加载能差几十镑，点击每段下面的实时查价入口后请按当前总价核对。<br>酒店 Booking、机票携程和 Google 查询入口都可以直接打开，最终税费、行李费、度假村费和退改规则以结算页为准。</footer>
 
 <div class="bar"><div class="wrap in">
   <div class="t"><small id="barSel"></small><b class="num" id="barTot"></b></div>
   <button id="copy">就选这个</button>
 </div></div>
 
-<script src="itin.js?v=4"></script>
+<script src="itin.js?v=7"></script>
 <script>
 var G='https://www.google.com/travel/flights/booking?curr=GBP&hl=zh-CN&tfs=';
 var C=function(a,b,d){return 'https://flights.ctrip.com/online/list/oneway-'+a+'-'+b+'?depdate='+d+'&cabin=y_s&adult=1&child=0&infant=0'};
 var F={
- cx381:{d:'12-30',a:'PVG',at:'19:05',b:'HKG',bt:'22:05',via:'直飞',al:'国泰航空',fn:'CX381',p:246,g:'CBwQAho_EgoyMDI2LTEyLTMwIh8KA1BWRxIKMjAyNi0xMi0zMBoDSEtHKgJDWDIDMzgxagcIARIDUFZHcgcIARIDSEtHQAFIAXABggELCP___________wGYAQI',c:C('sha','hkg','2026-12-30')},
- hx31:{d:'12-31',a:'PVG',at:'07:40',b:'HKG',bt:'10:40',via:'直飞',al:'香港航空',fn:'HX231',p:151,g:'CBwQAho_EgoyMDI2LTEyLTMxIh8KA1BWRxIKMjAyNi0xMi0zMRoDSEtHKgJIWDIDMjMxagcIARIDUFZHcgcIARIDSEtHQAFIAXABggELCP___________wGYAQI',c:C('sha','hkg','2026-12-31'),n:'当天下午才能办证，航班晚点就赶不上'},
- hx26:{d:'12-26',a:'PVG',at:'07:40',b:'HKG',bt:'10:40',via:'直飞',al:'香港航空',fn:'HX231',p:99,g:'CBwQAho_EgoyMDI2LTEyLTI2Ih8KA1BWRxIKMjAyNi0xMi0yNhoDSEtHKgJIWDIDMjMxagcIARIDUFZHcgcIARIDSEtHQAFIAXABggELCP___________wGYAQI',c:C('sha','hkg','2026-12-26')},
- ey:{d:'12-30',a:'LHR',at:'08:40',b:'HKG',bt:'08:40+1',via:'阿布扎比 1.5h',al:'阿提哈德',fn:'EY62 / EY870',p:476,g:'CBwQAhpfEgoyMDI2LTEyLTMwIh4KA0xIUhIKMjAyNi0xMi0zMBoDQVVIKgJFWTICNjIiHwoDQVVIEgoyMDI2LTEyLTMwGgNIS0cqAkVZMgM4NzBqBwgBEgNMSFJyBwgBEgNIS0dAAUgBcAGCAQsI____________AZgBAg',c:C('lon','hkg','2026-12-30')},
- cx256:{d:'12-30',a:'LHR',at:'20:10',b:'HKG',bt:'16:45+1',via:'直飞',al:'国泰航空',fn:'CX256',p:708,g:'CBwQAho_EgoyMDI2LTEyLTMwIh8KA0xIUhIKMjAyNi0xMi0zMBoDSEtHKgJDWDIDMjU2agcIARIDTEhScgcIARIDSEtHQAFIAXABggELCP___________wGYAQI',c:C('lon','hkg','2026-12-30'),n:'12-31 下午才到，办证当天他不在场'},
- qr:{d:'12-26',a:'LHR',at:'14:15',b:'HKG',bt:'21:40+1',via:'多哈 9h',al:'卡塔尔航空',fn:'QR4 / QR816',p:632,g:'CBwQAhpeEgoyMDI2LTEyLTI2Ih0KA0xIUhIKMjAyNi0xMi0yNhoDRE9IKgJRUjIBNCIfCgNET0gSCjIwMjYtMTItMjcaA0hLRyoCUVIyAzgxNmoHCAESA0xIUnIHCAESA0hLR0ABSAFwAYIBCwj___________8BmAEC',c:C('lon','hkg','2026-12-26')},
- pr:{d:'12-31',a:'HKG',at:'22:55',b:'LAX',bt:'12:10+1',via:'马尼拉 14h',al:'菲律宾航空',fn:'PR311 / PR122',p:717,g:'CBwQAhpgEgoyMDI2LTEyLTMxIh8KA0hLRxIKMjAyNi0xMi0zMRoDTU5MKgJQUjIDMzExIh8KA01OTBIKMjAyNy0wMS0wMRoDTEFYKgJQUjIDMTIyagcIARIDSEtHcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI',c:C('hkg','lax','2026-12-31'),n:'马尼拉机场过夜等 14 小时'},
- yp:{d:'1-1',a:'HKG',at:'13:40',b:'LAX',bt:'16:20',via:'首尔 4h',al:'Air Premia',fn:'YP802 / YP103',p:1014,g:'CBwQAhpgEgoyMDI3LTAxLTAxIh8KA0hLRxIKMjAyNy0wMS0wMRoDSUNOKgJZUDIDODAyIh8KA0lDThIKMjAyNy0wMS0wMRoDTEFYKgJZUDIDMTAzagcIARIDSEtHcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI',c:C('hkg','lax','2027-01-01'),n:'这班价格跳得厉害，代理最低见过 £859'},
- dl0101:{d:'1-1',a:'HKG',at:'10:45',b:'LAX',bt:'07:56',via:'直飞 13h',al:'达美航空',fn:'DL88',p:1165,g:'CBwQAho-EgoyMDI3LTAxLTAxIh4KA0hLRxIKMjAyNy0wMS0wMRoDTEFYKgJETDICODhqBwgBEgNIS0dyBwgBEgNMQVhAAUgBcAGCAQsI____________AZgBAg',c:C('hkg','lax','2027-01-01')},
- dl1229:{d:'12-29',a:'HKG',at:'10:45',b:'LAX',bt:'07:50',via:'直飞 13h',al:'达美航空',fn:'DL88',p:592,g:'CBwQAho-EgoyMDI2LTEyLTI5Ih4KA0hLRxIKMjAyNi0xMi0yORoDTEFYKgJETDICODhqBwgBEgNIS0dyBwgBEgNMQVhAAUgBcAGCAQsI____________AZgBAg',c:C('hkg','lax','2026-12-29')},
- f9:{d:'1-4',a:'LAX',at:'17:40',b:'LAS',bt:'18:52',via:'直飞',al:'Frontier',fn:'F9 2264',p:46,g:'CBwQAhpAEgoyMDI3LTAxLTA0IiAKA0xBWBIKMjAyNy0wMS0wNBoDTEFTKgJGOTIEMjI2NGoHCAESA0xBWHIHCAESA0xBU0ABSAFwAYIBCwj___________8BmAEC',c:C('lax','las','2027-01-04'),n:'不含任何行李，带箱子要加钱'},
- aa314:{d:'1-4',a:'LAX',at:'21:09',b:'LAS',bt:'22:33',via:'直飞',al:'美国航空',fn:'AA314',p:72,g:'CBwQAho_EgoyMDI3LTAxLTA0Ih8KA0xBWBIKMjAyNy0wMS0wNBoDTEFTKgJBQTIDMzE0agcIARIDTEFYcgcIARIDTEFTQAFIAXABggELCP___________wGYAQI',c:C('lax','las','2027-01-04')},
- dl2653:{d:'1-1',a:'LAX',at:'19:12',b:'LAS',bt:'20:25',via:'直飞',al:'达美航空',fn:'DL2653',p:83,g:'CBwQAhpAEgoyMDI3LTAxLTAxIiAKA0xBWBIKMjAyNy0wMS0wMRoDTEFTKgJETDIEMjY1M2oHCAESA0xBWHIHCAESA0xBU0ABSAFwAYIBCwj___________8BmAEC',c:C('lax','las','2027-01-01')},
- b6:{d:'1-12',a:'LAS',at:'10:05',b:'LHR',bt:'09:30+1',via:'纽约 3h',al:'捷蓝航空',fn:'B6448 / B67',p:229,g:'CBwQAhpeEgoyMDI3LTAxLTEyIh8KA0xBUxIKMjAyNy0wMS0xMhoDSkZLKgJCNjIDNDQ4Ih0KA0pGSxIKMjAyNy0wMS0xMhoDTEhSKgJCNjIBN2oHCAESA0xBU3IHCAESA0xIUkABSAFwAYIBCwj___________8BmAEC',c:C('las','lon','2027-01-12')},
- ba274:{d:'1-12',a:'LAS',at:'20:55',b:'LHR',bt:'14:50+1',via:'直飞',al:'英国航空',fn:'BA274',p:418,g:'CBwQAho_EgoyMDI3LTAxLTEyIh8KA0xBUxIKMjAyNy0wMS0xMhoDTEhSKgJCQTIDMjc0agcIARIDTEFTcgcIARIDTEhSQAFIAXABggELCP___________wGYAQI',c:C('las','lon','2027-01-12')},
- ac:{d:'1-12',a:'LAS',at:'07:20',b:'PVG',bt:'16:00+1',via:'温哥华 1h',al:'加拿大航空',fn:'AC8599 / AC25',p:462,g:'CBwQAhpgEgoyMDI3LTAxLTEyIiAKA0xBUxIKMjAyNy0wMS0xMhoDWVZSKgJBQzIEODU5OSIeCgNZVlISCjIwMjctMDEtMTIaA1BWRyoCQUMyAjI1agcIARIDTEFTcgcIARIDUFZHQAFIAXABggELCP___________wGYAQI',c:C('las','sha','2027-01-12'),n:'温哥华转机是否要过境签还没核实'},
- aa:{d:'1-12',a:'LAS',at:'05:00',b:'PVG',bt:'16:50+1',via:'达拉斯 1h',al:'美国航空',fn:'AA2632 / AA127',p:472,g:'CBwQAhphEgoyMDI3LTAxLTEyIiAKA0xBUxIKMjAyNy0wMS0xMhoDREZXKgJBQTIEMjYzMiIfCgNERlcSCjIwMjctMDEtMTIaA1BWRyoCQUEyAzEyN2oHCAESA0xBU3IHCAESA1BWR0ABSAFwAYIBCwj___________8BmAEC',c:C('las','sha','2027-01-12')}
+ mu725a:{d:'12-28',a:'PVG',at:'21:15',b:'HKG',bt:'00:15+1',via:'直飞',al:'东方航空',fn:'MU725',p:188,g:'CBwQAho_EgoyMDI2LTEyLTI4Ih8KA1BWRxIKMjAyNi0xMi0yOBoDSEtHKgJNVTIDNzI1agcIARIDUFZHcgcIARIDSEtHQAFIAXABggELCP___________wGYAQI',c:C('sha','hkg','2026-12-28')},
+ mu725b:{d:'12-29',a:'PVG',at:'21:15',b:'HKG',bt:'00:15+1',via:'直飞',al:'东方航空',fn:'MU725',p:235,g:'CBwQAho_EgoyMDI2LTEyLTI5Ih8KA1BWRxIKMjAyNi0xMi0yORoDSEtHKgJNVTIDNzI1agcIARIDUFZHcgcIARIDSEtHQAFIAXABggELCP___________wGYAQI',c:C('sha','hkg','2026-12-29')},
+ cx30:{d:'12-30',a:'PVG',at:'19:05',b:'HKG',bt:'22:05',via:'直飞',al:'国泰航空',fn:'航班号未展开',p:248,u:'https://www.google.com/travel/flights?hl=zh-CN&curr=GBP&q=one%20way%20flights%20from%20PVG%20to%20HKG%20on%202026-12-30',c:C('sha','hkg','2026-12-30')},
+ mu31:{d:'12-31',a:'PVG',at:'21:15',b:'HKG',bt:'00:15+1',via:'直飞',al:'东方航空',fn:'航班号未展开',p:188,u:'https://www.google.com/travel/flights?hl=zh-CN&curr=GBP&q=one%20way%20flights%20from%20PVG%20to%20HKG%20on%202026-12-31',c:C('sha','hkg','2026-12-31')},
+ qr26:{d:'12-26',a:'LHR',at:'14:15',b:'HKG',bt:'21:40+1',via:'多哈 9h05',al:'卡塔尔航空',fn:'航班号未展开',p:632,u:'https://www.google.com/travel/flights?hl=zh-CN&curr=GBP&q=one%20way%20flights%20from%20London%20to%20HKG%20on%202026-12-26',c:C('lon','hkg','2026-12-26'),n:'12-26 是英国节礼日，去希思罗的交通要提前安排'},
+ qr27:{d:'12-27',a:'LHR',at:'08:05',b:'HKG',bt:'21:40+1',via:'多哈 15h10',al:'卡塔尔航空',fn:'QR6 / QR816',p:748,g:'CBwQAhpeEgoyMDI2LTEyLTI3Ih0KA0xIUhIKMjAyNi0xMi0yNxoDRE9IKgJRUjIBNiIfCgNET0gSCjIwMjYtMTItMjgaA0hLRyoCUVIyAzgxNmoHCAESA0xIUnIHCAESA0hLR0ABSAFwAYIBCwj___________8BmAEC',c:C('lon','hkg','2026-12-27')},
+ qr28:{d:'12-28',a:'LGW',at:'08:35',b:'HKG',bt:'21:40+1',via:'多哈 14h55',al:'卡塔尔航空',fn:'QR330 / QR816',p:677,g:'CBwQAhpgEgoyMDI2LTEyLTI4Ih8KA0xHVxIKMjAyNi0xMi0yOBoDRE9IKgJRUjIDMzMwIh8KA0RPSBIKMjAyNi0xMi0yORoDSEtHKgJRUjIDODE2agcIARIDTEdXcgcIARIDSEtHQAFIAXABggELCP___________wGYAQI',c:C('lon','hkg','2026-12-28'),n:'从盖特威克出发'},
+ qr30:{d:'12-30',a:'LHR',at:'14:15',b:'HKG',bt:'21:40+1',via:'多哈 9h05',al:'卡塔尔航空',fn:'QR4 / QR816',p:562,g:'CBwQAhpeEgoyMDI2LTEyLTMwIh0KA0xIUhIKMjAyNi0xMi0zMBoDRE9IKgJRUjIBNCIfCgNET0gSCjIwMjYtMTItMzEaA0hLRyoCUVIyAzgxNmoHCAESA0xIUnIHCAESA0hLR0ABSAFwAYIBCwj___________8BmAEC',c:C('lon','hkg','2026-12-30')},
+ tk29:{d:'12-29',a:'HKG',at:'23:15',b:'LAX',bt:'10:50+1',via:'伊斯坦布尔 1h50',al:'土耳其航空',fn:'TK71 / TK179',p:690,g:'CBwQAhpfEgoyMDI2LTEyLTI5Ih4KA0hLRxIKMjAyNi0xMi0yORoDSVNUKgJUSzICNzEiHwoDSVNUEgoyMDI2LTEyLTMwGgNMQVgqAlRLMgMxNzlqBwgBEgNIS0dyBwgBEgNMQVhAAUgBcAGCAQsI____________AZgBAg',c:C('hkg','lax','2026-12-29'),n:'同一张票，两人一起订'},
+ tk30:{d:'12-30',a:'HKG',at:'23:15',b:'LAX',bt:'16:35+1',via:'伊斯坦布尔 7h40',al:'土耳其航空',fn:'TK71 / TK9',p:690,g:'CBwQAhpdEgoyMDI2LTEyLTMwIh4KA0hLRxIKMjAyNi0xMi0zMBoDSVNUKgJUSzICNzEiHQoDSVNUEgoyMDI2LTEyLTMxGgNMQVgqAlRLMgE5agcIARIDSEtHcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI',c:C('hkg','lax','2026-12-30'),n:'同一张票，两人一起订'},
+ f930:{d:'12-30',a:'LAX',at:'18:42',b:'LAS',bt:'19:56',via:'直飞',al:'Frontier',fn:'F9 2264',p:62,g:'CBwQAhpAEgoyMDI2LTEyLTMwIiAKA0xBWBIKMjAyNi0xMi0zMBoDTEFTKgJGOTIEMjI2NGoHCAESA0xBWHIHCAESA0xBU0ABSAFwAYIBCwj___________8BmAEC',c:C('lax','las','2026-12-30'),n:'不含随身大件和托运；和上一段是两张票，留了 7 小时 52 分'},
+ ua1335:{d:'12-31',a:'LAX',at:'21:35',b:'LAS',bt:'22:53',via:'直飞',al:'United',fn:'UA1335',p:76,g:'CBwQAhpAEgoyMDI2LTEyLTMxIiAKA0xBWBIKMjAyNi0xMi0zMRoDTEFTKgJVQTIEMTMzNWoHCAESA0xBWHIHCAESA0xBU0ABSAFwAYIBCwj___________8BmAEC',c:C('lax','las','2026-12-31'),n:'不含随身大件和托运；和上一段是两张票'},
+ ua31:{d:'12-31',a:'HKG',at:'22:45',b:'LAS',bt:'22:53',via:'洛杉矶 2h05',al:'United',fn:'UA821 / UA1335',p:1156,g:'CBwQAhphEgoyMDI2LTEyLTMxIh8KA0hLRxIKMjAyNi0xMi0zMRoDTEFYKgJVQTIDODIxIiAKA0xBWBIKMjAyNi0xMi0zMRoDTEFTKgJVQTIEMTMzNWoHCAESA0hLR3IHCAESA0xBU0ABSAFwAYIBCwj___________8BmAEC',c:C('hkg','las','2026-12-31'),n:'洛杉矶转机只有 2 小时 05 分，又是跨年夜'},
+ uart:{d:'12-31',a:'HKG',at:'22:45',b:'LAS',bt:'22:53',via:'洛杉矶 2h05',al:'United 往返',fn:'UA821 / UA1335',p:1244,u:'https://www.google.com/travel/flights?q=round%20trip%20flights%20from%20HKG%20to%20LAS%20on%202026-12-31%20returning%202027-01-09&curr=GBP&hl=en-GB',c:C('hkg','las','2026-12-31'),n:'往返同一张票：回程 1-9 18:18 拉斯维加斯→旧金山→香港，1-11 06:45 到'},
+ ua15:{d:'1-5',a:'HKG',at:'22:45',b:'LAS',bt:'23:53',via:'洛杉矶 3h05',al:'United',fn:'第二段航班号未展开',p:1561,u:'https://www.google.com/travel/flights?hl=zh-CN&curr=GBP&q=one%20way%20flights%20from%20HKG%20to%20LAS%20on%202027-01-05',c:C('hkg','las','2027-01-05'),n:'登记晚一天就赶不上 1-6 开幕'},
+ uaret:{d:'1-9',a:'LAS',at:'18:18',b:'HKG',bt:'06:45+2',via:'旧金山 3h08',al:'United',fn:'UA1603 / UA877',p:345,g:'CBwQAhphEgoyMDI3LTAxLTA5IiAKA0xBUxIKMjAyNy0wMS0wORoDU0ZPKgJVQTIEMTYwMyIfCgNTRk8SCjIwMjctMDEtMDkaA0hLRyoCVUEyAzg3N2oHCAESA0xBU3IHCAESA0hLR0ABSAFwAYIBCwj___________8BmAEC',c:C('las','hkg','2027-01-09')},
+ aa:{d:'1-9',a:'LAS',at:'05:00',b:'PVG',bt:'16:50+1',via:'达拉斯 59 分钟',al:'美国航空',fn:'AA2632 / AA127',p:569,g:'CBwQAhphEgoyMDI3LTAxLTA5IiAKA0xBUxIKMjAyNy0wMS0wORoDREZXKgJBQTIEMjYzMiIfCgNERlcSCjIwMjctMDEtMDkaA1BWRyoCQUEyAzEyN2oHCAESA0xBU3IHCAESA1BWR0ABSAFwAYIBCwj___________8BmAEC',c:C('las','sha','2027-01-09'),n:'达拉斯转机只有 59 分钟'},
+ mu506:{d:'1-11',a:'HKG',at:'19:10',b:'PVG',bt:'21:40',via:'直飞',al:'东方航空',fn:'MU506',p:74,g:'CBwQAho_EgoyMDI3LTAxLTExIh8KA0hLRxIKMjAyNy0wMS0xMRoDUFZHKgJNVTIDNTA2agcIARIDSEtHcgcIARIDUFZHQAFIAXABggELCP___________wGYAQI',c:C('hkg','sha','2027-01-11')},
+ c98716:{d:'1-12',a:'HKG',at:'13:15',b:'PVG',bt:'15:45',via:'直飞',al:'春秋航空',fn:'9C8716',p:65,g:'CBwQAhpAEgoyMDI3LTAxLTEyIiAKA0hLRxIKMjAyNy0wMS0xMhoDUFZHKgI5QzIEODcxNmoHCAESA0hLR3IHCAESA1BWR0ABSAFwAYIBCwj___________8BmAEC',c:C('hkg','sha','2027-01-12')},
+ b6:{d:'1-10',a:'LAS',at:'23:59',b:'LHR',bt:'21:40+1',via:'纽约 1h44',al:'捷蓝航空',fn:'B6 948 / B6 1107',p:231,g:'CBwQAhphEgoyMDI3LTAxLTEwIh8KA0xBUxIKMjAyNy0wMS0xMBoDSkZLKgJCNjIDOTQ4IiAKA0pGSxIKMjAyNy0wMS0xMRoDTEhSKgJCNjIEMTEwN2oHCAESA0xBU3IHCAESA0xIUkABSAFwAYIBCwj___________8BmAEC',c:C('las','lon','2027-01-10')}
 };
 var P=[
- {id:'mid',nm:'折中',badge:['rec','建议'],ds:'办证不赶，不用多请假',lead:'12 月 30 日下班后飞香港，31 日上午办证，当晚出发，元旦中午到洛杉矶。',cal:'std',
-  legs:[['her','cx381'],['him','ey'],['both','pr'],['both','f9'],['him','b6'],['her','ac']],stay:{hk:'hk1',la:'la3',lv:'lv8'},
-  pro:['比最省的只多一晚香港酒店和 £95 机票','身份证可以约上午','元旦就到洛杉矶'],con:['不在香港跨年','马尼拉机场要过夜','香港那晚只有她住，他 31 日早上到']},
- {id:'b',nm:'最省',badge:['low','合计最低'],ds:'12-31 当天早上才到香港，不住香港',lead:'和「折中」只差一段：她 12 月 31 日当天早上才飞香港，香港不过夜。',cal:'std',
-  legs:[['her','hx31'],['him','ey'],['both','pr'],['both','f9'],['him','b6'],['her','ac']],stay:{hk:null,la:'la3',lv:'lv8'},
-  pro:['机票加住宿合计最低','不用订香港酒店'],con:['只能约下午办证，早班机一晚点就悬','白天要拖着行李，马尼拉机场过夜']},
- {id:'a',nm:'舒服',ds:'在香港跨年，首尔只停 4 小时',lead:'12 月 31 日办完证在香港过夜，元旦下午出发。',cal:'stdA',
-  legs:[['her','cx381'],['him','ey'],['both','yp'],['both','aa314'],['him','b6'],['her','aa']],stay:{hk:'hk2',la:'la3',lv:'lv8'},
-  pro:['办证从容','能在香港跨年','路上少熬一夜'],con:['香港跨年那晚酒店贵','这班机票价格波动大']},
- {id:'c',nm:'全直飞',ds:'长途全部直飞，不住洛杉矶',lead:'伦敦、香港、洛杉矶之间全部直飞，元旦当天转到拉斯维加斯。',cal:'stdA',
-  legs:[['her','cx381'],['him','cx256'],['both','dl0101'],['both','dl2653'],['him','ba274'],['her','aa']],stay:{hk:'hk2',la:null,lv:'lv11'},
-  pro:['不用转机不用熬夜','只换一次酒店'],con:['合计最贵','不在洛杉矶停留','他 12-31 下午才到香港']},
- {id:'d',nm:'早走',badge:['extra','要多请 3 天假'],ds:'机票最便宜且直飞，但多住 5 晚',lead:'12 月 26 日周六出发，28 日上午办证，29 日直飞洛杉矶，假期 19 天。',cal:'early',
-  legs:[['her','hx26'],['him','qr'],['both','dl1229'],['both','aa314'],['him','b6'],['her','aa']],stay:{hk:'hk3',la:'la6',lv:'lv8'},
-  pro:['机票五套里最便宜','跨太平洋直飞','在美国多玩三天'],con:['12 月 29–31 日要另外请 3 天假','多住 5 晚，合计反而比「折中」贵']}
+ {id:'A',nm:'多请 3 天假',badge:['rec','推荐'],ds:'12-29 去程办证，1-11 她回程本人领证；连休 16 天',sn:'多请 3 天',
+  lead:'她 12-28 下班后飞香港，12-29 上午两人在湾仔登记，当晚飞美国；1-11 她回程经香港本人领证，1-14 回去上班。',cal:'A',
+  legs:[['him','qr26'],['her','mu725a'],['both','tk29'],['both','f930'],['her','uaret'],['her','mu506'],['him','b6']],
+  stay:[{c:'hk',a:'2026-12-27',b:'2026-12-29',parts:[['hkA',2]],lab:'12-27、12-28'},{c:'lv',a:'2026-12-30',b:'2027-01-10',parts:[['lv1',6],['lv2',5]],lab:'12-30 入住，1-10 退房'}],
+  la:'洛杉矶不过夜：12-30 上午 10:50 到，傍晚 18:42 飞拉斯维加斯。',
+  alt:'备选小改：她可改 12-29 早上 07:40 香港航空（10:40 到，£103），但要约到下午的登记时段；他可改 12-27 08:05 卡塔尔 QR6 + QR816（£748，12-28 21:40 到）。',
+  pro:['机票六条里最便宜：两人 £2,974','12-29 登记，12-30、12-31 还能补办','她 1-11 回程本人领证（稳妥可领日 1-7），1-14 才上班'],
+  con:['要多请 3 天假','洛杉矶是两张票衔接，留了 7 小时 52 分','他去希思罗那天是英国节礼日，交通要提前安排']},
+ {id:'B',nm:'多请 2 天假',ds:'12-30 办证，1-11 她回程本人领证；连休 15 天',sn:'多请 2 天',
+  lead:'她 12-29 下班后飞香港，12-30 上午两人登记，当晚飞美国；1-11 她回程本人领证，1-14 回去上班。',cal:'B',
+  legs:[['him','qr28'],['her','mu725b'],['both','tk30'],['both','ua1335'],['her','uaret'],['her','mu506'],['him','b6']],
+  stay:[{c:'hk',a:'2026-12-29',b:'2026-12-30',parts:[['hkA',1]],lab:'12-29',x:'这一晚按 12-27、12-28 查到的每晚价计算'},{c:'lv',a:'2026-12-31',b:'2027-01-10',parts:[['lv1',5],['lv2',5]],lab:'12-31 入住，1-10 退房'}],
+  la:'洛杉矶不过夜：12-31 下午 16:35 到，晚上 21:35 飞拉斯维加斯。',
+  pro:['多请 2 天假，连休 15 天','她 1-11 回程本人领证（稳妥可领日 1-8）'],
+  con:['他只比她早 2 小时 35 分到香港','12-31 补办的话，那天飞美国要每人约 £1,156']},
+ {id:'C',nm:'多请 1 天假 · 婚假提前',ds:'12-29 办证，1-11 回程领证，1-12 就上班；连休 14 天',sn:'多请 1 天 · 提前',
+  lead:'婚假从 12-29 开始，12-29 两人登记，当晚飞美国；1-11 她回程本人领证，1-12 回去上班。婚假要靠 1-1 顺延一天，不顺延就要多请 2 天假。',cal:'C',
+  legs:[['him','qr27'],['her','mu725a'],['both','tk29'],['both','f930'],['her','uaret'],['her','mu506'],['him','b6']],
+  stay:[{c:'hk',a:'2026-12-28',b:'2026-12-29',parts:[['hkA',1]],lab:'12-28'},{c:'lv',a:'2026-12-30',b:'2027-01-10',parts:[['lv1',6],['lv2',5]],lab:'12-30 入住，1-10 退房'}],
+  la:'洛杉矶不过夜：12-30 上午 10:50 到，傍晚 18:42 飞拉斯维加斯。',
+  pro:['只多请 1 天假','12-29 登记，她回程本人领证'],
+  con:['她 1-11 晚上落地上海，1-12 就上班，回程没有余量','婚假要靠 1-1 顺延一天；不顺延就要多请 2 天假']},
+ {id:'D',nm:'多请 1 天假 · 12-31 办证',ds:'12-31 办证，回程 1-11、1-12 她在香港领证',sn:'多请 1 天 · 12-31',more:1,
+  lead:'她 12-30 下班后飞香港，12-31 上午两人登记，当晚飞美国；回程她 1-11、1-12 在香港领证，1-14 回去上班。',cal:'D',
+  legs:[['him','qr28'],['her','cx30'],['her','uart'],['him','ua31'],['him','b6'],['her','c98716']],
+  stay:[{c:'hk',a:'2026-12-29',b:'2026-12-31',parts:[['hkB',2]],lab:'12-29、12-30',x:'按 12-30 起查到的每晚价计算；另加她 1-11 香港一晚（还没查价）'},{c:'lv',a:'2026-12-31',b:'2027-01-10',parts:[['lv1',5],['lv2',5]],lab:'12-31 入住，1-10 退房'}],
+  la:'洛杉矶不过夜：12-31 晚上在洛杉矶转机，只有 2 小时 05 分。',
+  pro:['只多请 1 天假','回程在香港多一天，1-11、1-12 都能领证'],
+  con:['洛杉矶转机只有 2 小时 05 分，又是跨年夜','两人机票 £3,621','另加 1-11 香港一晚（还没查价）']},
+ {id:'E',nm:'不多请假 · 婚假提前',ds:'12-29 办证，回程不经香港，证要托人代领',sn:'不多请 · 提前',
+  lead:'去程同「多请 1 天假 · 婚假提前」，12-29 登记；她 1-9 一早经达拉斯直接回上海，1-11 回去上班。婚假要靠 1-1 顺延一天，不顺延就要多请 1 天假。',cal:'E',
+  legs:[['him','qr27'],['her','mu725a'],['both','tk29'],['both','f930'],['her','aa'],['him','b6']],
+  stay:[{c:'hk',a:'2026-12-28',b:'2026-12-29',parts:[['hkA',1]],lab:'12-28'},{c:'lv',a:'2026-12-30',b:'2027-01-10',parts:[['lv1',6],['lv2',5]],lab:'12-30 入住，1-10 退房'}],
+  la:'洛杉矶不过夜：12-30 上午 10:50 到，傍晚 18:42 飞拉斯维加斯。',
+  pro:['不多请假（靠 1-1 顺延；不顺延就要多请 1 天假）','她 1-11 就能上班'],
+  con:['两张证都只能托一位留在香港的成年人代领，或一个月内再来一趟','她错过 CES 最后一天','达拉斯转机只有 59 分钟']},
+ {id:'F',nm:'不多请假 · 1-4 办证',ds:'在香港过元旦，1-4 办证，1-5 才飞美国',sn:'不多请 · 1-4',more:1,
+  lead:'他 12-31 晚上到香港，她 1-1 00:15 到，在香港过元旦，1-4 登记，1-5 坐 United 经洛杉矶当天到拉斯维加斯；回程她 1-12 在香港领证，1-14 回去上班。',cal:'F',
+  legs:[['him','qr30'],['her','mu31'],['both','ua15'],['her','uaret'],['her','c98716'],['him','b6']],
+  stay:[{c:'hk',a:'2026-12-31',b:'2027-01-01',parts:[['hkN',1]],lab:'12-31 跨年夜',qb:'2027-01-05',x:'另加香港五晚（还没查价）；下面按钮查的是 12-31 到 1-5 整段'},{c:'lv',a:'2027-01-05',b:'2027-01-10',parts:[['lv2',5]],lab:'1-5 入住，1-10 退房'}],
+  la:'洛杉矶不过夜：1-5 晚上在洛杉矶转机。',
+  pro:['不多请假','在香港过元旦'],
+  con:['登记晚一天就赶不上 1-6 开幕','六条里最贵：两人机票 £4,513','另加香港五晚（还没查价）']}
 ];
 var BK='https://www.booking.com/hotel/';
 var GH=function(q,a,b){return 'https://www.google.com/travel/search?hl=zh-CN&curr=GBP&q='+encodeURIComponent('hotels in '+q+' from '+a+' to '+b+' for 2 adults')};
@@ -301,76 +314,92 @@ var H={
  hop:{nm:'Hop Inn on Nathan Road',city:'香港 · 尖沙咀',why:'弥敦道上的小型设计旅舍，评分 4.6（492 条）。房间小，胜在便宜干净。',slug:'hk/hop-inn-on-nathan-road-hong-kong',area:'Tsim Sha Tsui Hong Kong'},
  hart:{nm:'Hotel Hart',city:'香港 · 尖沙咀',why:'四星，评分 3.8（468 条）。',slug:'hk/hart',area:'Tsim Sha Tsui Hong Kong'},
  ymca:{nm:'The Salisbury YMCA（港青）',city:'香港 · 尖沙咀海旁',why:'四星，评分 4.2（3,500 条），就在维港边上。',slug:'hk/salisbury',area:'Tsim Sha Tsui Hong Kong'},
- free:{nm:'Freehand Los Angeles',city:'洛杉矶 · 市中心',why:'四星，评分 4.1（3,500 条）。市中心晚上出门建议打车。',slug:'us/freehand-los-angeles',area:'Downtown Los Angeles'},
- gate:{nm:'Gateway Hotel Santa Monica',city:'洛杉矶 · 圣莫尼卡',why:'三星，评分 4.1（1,300 条），去海边方便。',slug:'us/gateway-hotel-santa-monica',area:'Santa Monica'},
- loews:{nm:'Loews Hollywood Hotel',city:'洛杉矶 · 好莱坞',why:'四星，评分 4.3（5,200 条），在好莱坞中心。',slug:'us/loews-hollywood-los-angeles',area:'Hollywood Los Angeles'},
- exc:{nm:'Excalibur Hotel & Casino',city:'拉斯维加斯 · 大道南端',why:'评分 4.1（87,000 条）。便宜，但去 CES 会场要坐车。',slug:'us/excalibur',area:'Las Vegas Strip'},
- flam:{nm:'Flamingo Las Vegas',city:'拉斯维加斯 · 大道中段',why:'评分 4.0（75,600 条）。有单轨电车站，坐车到会展中心。',slug:'us/flamingo-casino',area:'Las Vegas Strip'},
- west:{nm:'Westgate Las Vegas Resort',city:'拉斯维加斯 · 会展中心旁',why:'评分 4.0，紧邻会展中心，走路去 CES。会期价格高。',slug:'us/las-vegas-hotel',area:'Las Vegas Strip'}
+ exc:{nm:'Excalibur Hotel & Casino',city:'拉斯维加斯 · 大道南端',why:'评分 4.1（87,000 条）。便宜，但去 CES 会场要坐车。',slug:'us/excalibur',area:'Las Vegas Strip',fc:'可免费取消：万豪官网 12-29 到 1-5 每晚 £132（12-24 前免费取消），1-5 到 1-10 每晚 £196（12-31 前）'},
+ flam:{nm:'Flamingo Las Vegas',city:'拉斯维加斯 · 大道中段',why:'评分 4.0（75,600 条）。有单轨电车站，坐车到会展中心。',slug:'us/flamingo-casino',area:'Las Vegas Strip',fc:'可免费取消：官网 1-5 到 1-10 的价 1-4 前免费取消'},
+ west:{nm:'Westgate Las Vegas Resort',city:'拉斯维加斯 · 会展中心旁',why:'评分 4.0，紧邻会展中心，走路去 CES。会期价格高。',slug:'us/las-vegas-hotel',area:'Las Vegas Strip',fc:'可免费取消：官网 12-29 到 1-5 每晚 £136（12-26 前免费取消），1-5 到 1-10 每晚 £389（1-2 前）'}
 };
-var S={
- hk1:{a:'2026-12-30',b:'2026-12-31',al:'30 December 2026',bl:'31 December 2026',n:1,lab:'12-30 住 1 晚',
-      eco:['hop',50,'klook',[['Agoda',53],['Trip.com',56],['Booking',60]]],mid:['hart',134,'Agoda',[['Trip.com',148],['Booking',159]]],lux:['ymca',182,'klook',[['Trip.com',189],['Booking',203]]]},
- hk2:{a:'2026-12-30',b:'2027-01-01',al:'30 December 2026',bl:'1 January 2027',n:2,lab:'12-30 至 1-1，2 晚（含跨年夜）',
-      eco:['hart',190,'Agoda',[['Trip.com',203],['Booking',220]],'Hop Inn 这两晚查不到房，省钱档也用这家'],mid:['hart',190,'Agoda',[['Trip.com',203],['Booking',220]]],lux:['ymca',281,'klook',[['Trip.com',287],['Booking',323]]]},
- hk3:{a:'2026-12-26',b:'2026-12-29',al:'26 December 2026',bl:'29 December 2026',n:3,lab:'12-26 至 12-29，3 晚',
-      eco:['hop',43,'Agoda',[['Trip.com',43],['Booking',55]]],mid:['hart',107,'Agoda',[['Trip.com',124],['Booking',126]]],lux:['ymca',219,'klook',[['Trip.com',246],['Booking',248]]]},
- la3:{a:'2027-01-01',b:'2027-01-04',al:'1 January 2027',bl:'4 January 2027',n:3,lab:'1-1 至 1-4，3 晚',
-      eco:['free',117,'Hotels.com',[['Expedia',121],['Booking',146]]],mid:['gate',164,'Expedia',[['Trip.com',164],['Booking',189]]],lux:['loews',201,'klook',[['Expedia',202],['Agoda',241]]]},
- la6:{a:'2026-12-29',b:'2027-01-04',al:'29 December 2026',bl:'4 January 2027',n:6,lab:'12-29 至 1-4，6 晚',
-      eco:['free',154,'Priceline',[['Hotels.com',177],['Booking',190]]],mid:['gate',185,'Booking',[['Expedia',193],['Hotels.com',193]]],lux:['loews',214,'Expedia',[['Hotels.com',214],['官网',241]]]},
- lv8:{a:'2027-01-04',b:'2027-01-12',al:'4 January 2027',bl:'12 January 2027',n:8,lab:'1-4 至 1-12，8 晚（含 CES）',
-      eco:['exc',104,'Agoda',[['Trip.com',104],['Expedia',105],['Booking',119]]],mid:['flam',148,'Agoda',[['Booking',149]]],lux:['west',270,'Priceline',[['Trip.com',279],['Booking',346]]]},
- lv11:{a:'2027-01-01',b:'2027-01-12',al:'1 January 2027',bl:'12 January 2027',n:11,lab:'1-1 至 1-12，11 晚（含 CES）',
-      eco:['exc',104,'Expedia',[['Hotels.com',104],['Booking',117]]],mid:['flam',140,'Hotels.com',[['Booking',157]]],lux:['west',289,'Expedia',[['Hotels.com',289],['Booking',290]]]}
+var TH={hk:{eco:'hop',mid:'hart',lux:'ymca'},lv:{eco:'exc',mid:'flam',lux:'west'}};
+// nightly price, 2 adults 1 room, GBP: [lowest seller, main seller]
+var R={
+ hkA:{lab:'香港 12-27/12-28 每晚',eco:[35,53],mid:[97,128],lux:[169,242]},
+ hkB:{lab:'香港 12-30 到 1-1 每晚',eco:[90,103],mid:[240,263],lux:[311,574]},
+ hkN:{lab:'香港 12-31 跨年夜单晚',eco:[149,198],mid:[347,468],lux:[420,973]},
+ lv1:{lab:'1-5 之前每晚（按 12-29 入住、1-5 退房查的价）',eco:[102,124],mid:[161,176],lux:[136,169],luxn:'£136 是官网价，不收度假村费'},
+ lv2:{lab:'1-5 起每晚（CES 周，按 1-5 入住、1-10 退房查的价）',eco:[146,181],mid:[278,314],lux:[365,389],luxn:'官网 £389，不收度假村费'}
 };
-var TIERS=[['eco','省钱','旅舍 + 大道南端'],['mid','均衡','四星 + 单轨到会场'],['lux','舒服','海边 + 走路去会场']];
-var CNY=8.758,cur='mid',tier='mid';
+var TIERS=[['eco','省钱','旅舍 + 大道南端'],['mid','均衡','四星 + 单轨到会场'],['lux','舒服','海旁 + 走路去会场']];
+var CNY=8.758,cur='A',tier='mid';
 function fsum(p){var t=0,h=0,m=0;p.legs.forEach(function(l){var x=F[l[1]].p;if(l[0]=='both'){t+=2*x;h+=x;m+=x}else{t+=x;if(l[0]=='her')h+=x;else m+=x}});return{t:t,h:h,m:m}}
-function ssum(p,t){var s=0;['hk','la','lv'].forEach(function(k){var id=p.stay[k];if(id)s+=S[id][t][1]*S[id].n});return s}
-function tot(p,t){return fsum(p).t+ssum(p,t)}
-function gbp(n){return '£'+n.toLocaleString('en-GB')}
-function cny(n){return '¥'+(Math.round(n*CNY/100)*100).toLocaleString('en-GB')}
+function srange(s,t){var r=[0,0];s.parts.forEach(function(x){r[0]+=R[x[0]][t][0]*x[1];r[1]+=R[x[0]][t][1]*x[1]});return r}
+function ssum(p,t){var r=[0,0];p.stay.forEach(function(s){var x=srange(s,t);r[0]+=x[0];r[1]+=x[1]});return r}
+function tot(p,t){var f=fsum(p).t,s=ssum(p,t);return [f+s[0],f+s[1]]}
+function n2(n){return n.toLocaleString('en-GB')}
+function gbp(n){return '£'+n2(n)}
+function gbpR(r){return r[0]==r[1]?gbp(r[0]):'£'+n2(r[0])+'–'+n2(r[1])}
+function cnyR(r){return '¥'+n2(Math.round(r[0]*CNY))+'–'+n2(Math.round(r[1]*CNY))}
 function byId(id){return P.filter(function(x){return x.id==id})[0]}
 function tname(){return TIERS.filter(function(t){return t[0]==tier})[0][1]}
 var $=function(id){return document.getElementById(id)};
 function renderPlans(){
-  $('plans').innerHTML=P.map(function(p){var f=fsum(p).t,s=ssum(p,tier);return '<button class="plan'+(p.id==cur?' on':'')+'" data-id="'+p.id+'" aria-pressed="'+(p.id==cur)+'"><span class="rd"></span><span class="nm">'+p.nm+(p.badge?'<span class="badge '+p.badge[0]+'">'+p.badge[1]+'</span>':'')+'</span><span class="pr num">'+gbp(f+s)+'<small>机票 '+gbp(f)+' + 住宿 '+gbp(s)+'</small></span><span class="ds">'+p.ds+'</span></button>'}).join('');
+  $('plans').innerHTML=P.map(function(p){var f=fsum(p).t,s=ssum(p,tier);return '<button class="plan'+(p.id==cur?' on':'')+'" data-id="'+p.id+'" aria-pressed="'+(p.id==cur)+'"><span class="rd"></span><span class="nm">'+p.nm+(p.badge?'<span class="badge '+p.badge[0]+'">'+p.badge[1]+'</span>':'')+'</span><span class="pr num">'+gbpR([f+s[0],f+s[1]])+'<small>机票 '+gbp(f)+' + 住宿 '+gbpR(s)+(p.more?' + 还没查价的几晚':'')+'</small></span><span class="ds">'+p.ds+'</span></button>'}).join('');
 }
 function renderTiers(){var p=byId(cur);
-  $('tiers').innerHTML=TIERS.map(function(t){return '<button class="tier'+(t[0]==tier?' on':'')+'" data-t="'+t[0]+'" aria-pressed="'+(t[0]==tier)+'"><b>'+t[1]+'</b><span>'+t[2]+'</span><em class="num">'+gbp(ssum(p,t[0]))+'</em></button>'}).join('');
+  $('tiers').innerHTML=TIERS.map(function(t){return '<button class="tier'+(t[0]==tier?' on':'')+'" data-t="'+t[0]+'" aria-pressed="'+(t[0]==tier)+'"><b>'+t[1]+'</b><span>'+t[2]+'</span><em class="num">'+gbpR(ssum(p,t[0]))+'</em></button>'}).join('');
 }
 var DAYS=['12-26','12-27','12-28','12-29','12-30','12-31','1-1','1-2','1-3','1-4','1-5','1-6','1-7','1-8','1-9','1-10','1-11','1-12','1-13','1-14'],WD='六日一二三四五六日一二三四五六日一二三四';
+var W10=['wed','wed','wed','wed','wed','wed','wed','wed','wed','wed'];
 var CALS={
- std:{t:['wk','wk','','','','comp','hol','hol','hol','wed','wed','wed','wed','wed','wed','wed','wed','wed','wed',''],off:[5,18],ev:[[5,5,'去港'],[6,6,'办证'],[7,10,'洛杉矶'],[11,11,'转场'],[12,15,'CES'],[16,17,'赌城'],[18,19,'回程']]},
- stdA:{t:['wk','wk','','','','comp','hol','hol','hol','wed','wed','wed','wed','wed','wed','wed','wed','wed','wed',''],off:[5,18],ev:[[5,5,'去港'],[6,6,'办证'],[7,7,'飞美'],[8,10,'美国'],[11,11,'转场'],[12,15,'CES'],[16,17,'赌城'],[18,19,'回程']]},
- early:{t:['wk','wk','comp','extra','extra','extra','hol','hol','hol','wed','wed','wed','wed','wed','wed','wed','wed','wed','wed',''],off:[0,18],ev:[[1,2,'去香港'],[3,3,'办证'],[4,4,'飞美'],[5,10,'洛杉矶一带'],[11,11,'转场'],[12,15,'CES'],[16,17,'赌城'],[18,19,'回程']]}
+ A:{t:['wk','wk','','extra','extra','extra','hol','hol','hol'].concat(W10,['']),off:[3,18],
+    her:[[3,3,'飞港'],[4,4,'办证'],[5,5,'飞美'],[6,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'途中'],[17,17,'领证'],[18,19,'上海']],
+    him:[[1,1,'出发'],[2,3,'香港'],[4,4,'办证'],[5,5,'飞美'],[6,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'回程'],[17,17,'到英']]},
+ B:{t:['wk','wk','','','extra','extra','hol','hol','hol'].concat(W10,['']),off:[4,18],
+    her:[[4,4,'飞港'],[5,5,'办证'],[6,6,'飞美'],[7,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'途中'],[17,17,'领证'],[18,19,'上海']],
+    him:[[3,3,'出发'],[4,4,'香港'],[5,5,'办证'],[6,6,'飞美'],[7,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'回程'],[17,17,'到英']]},
+ C:{t:['wk','wk','','wed','wed','wed','hol','hol','hol','wed','wed','wed','wed','wed','wk','wk','extra','','',''],off:[3,16],
+    her:[[3,3,'飞港'],[4,4,'办证'],[5,5,'飞美'],[6,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'途中'],[17,17,'领证']],
+    him:[[2,2,'出发'],[3,3,'香港'],[4,4,'办证'],[5,5,'飞美'],[6,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'回程'],[17,17,'到英']]},
+ D:{t:['wk','wk','','','','extra','hol','hol','hol'].concat(W10,['']),off:[5,18],
+    her:[[5,5,'飞港'],[6,6,'办证'],[7,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'途中'],[17,18,'香港 · 领证'],[19,19,'上海']],
+    him:[[3,3,'出发'],[4,5,'香港'],[6,6,'办证'],[7,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'回程'],[17,17,'到英']]},
+ E:{t:['wk','wk','','wed','wed','wed','hol','hol','hol','wed','wed','wed','wed','wed','wk','wk','','','',''],off:[3,15],
+    her:[[3,3,'飞港'],[4,4,'办证'],[5,5,'飞美'],[6,11,'拉斯维加斯'],[12,14,'CES'],[15,15,'回程'],[16,16,'上海']],
+    him:[[2,2,'出发'],[3,3,'香港'],[4,4,'办证'],[5,5,'飞美'],[6,11,'拉斯维加斯'],[12,15,'CES'],[16,16,'回程'],[17,17,'到英']]},
+ F:{t:['wk','wk','','','','','hol','hol','hol'].concat(W10,['']),off:[6,18],
+    her:[[6,6,'飞港'],[7,9,'香港'],[10,10,'办证'],[11,11,'飞美'],[12,15,'CES'],[16,16,'途中'],[17,17,'香港'],[18,18,'领证'],[19,19,'上海']],
+    him:[[5,5,'出发'],[6,9,'香港'],[10,10,'办证'],[11,11,'飞美'],[12,15,'CES'],[16,16,'回程'],[17,17,'到英']]}
 };
+function evrow(list){return '<div class="ev">'+list.map(function(e){return '<span style="grid-column:'+e[0]+'/'+(e[1]+1)+'">'+e[2]+'</span>'}).join('')+'</div>'}
 function cal(k){var c=CALS[k];
-  return '<div class="calw"><div class="cal">'+DAYS.map(function(d,i){var on=i>=c.off[0]&&i<=c.off[1];return '<div class="d '+c.t[i]+(on?'':' dim')+'">'+WD[i]+'<b>'+d.split('-')[1]+'</b></div>'}).join('')+'</div><div class="ev">'+c.ev.map(function(e){return '<span style="grid-column:'+e[0]+'/'+(e[1]+1)+'">'+e[2]+'</span>'}).join('')+'</div></div>'+
-  '<div class="legend"><span><i style="background:var(--work)"></i>上班</span><span><i style="background:var(--wk)"></i>周末</span><span><i style="background:var(--comp)"></i>调休</span><span><i style="background:var(--hol)"></i>元旦</span><span><i style="background:var(--wed)"></i>婚假</span>'+(k=='early'?'<span><i style="background:var(--violet)"></i>另请的假</span>':'')+'</div><div class="swipe">← 左右滑动看完整日历</div>';
+  return '<div class="calw"><div class="cal">'+DAYS.map(function(d,i){var on=i>=c.off[0]&&i<=c.off[1];return '<div class="d '+c.t[i]+(on?'':' dim')+'">'+WD[i]+'<b>'+d.split('-')[1]+'</b></div>'}).join('')+'</div><div class="evl">她在哪</div>'+evrow(c.her)+'<div class="evl">他在哪</div>'+evrow(c.him)+'</div>'+
+  '<div class="legend"><span><i style="background:var(--work)"></i>上班</span><span><i style="background:var(--wk)"></i>周末</span><span><i style="background:var(--hol)"></i>元旦</span><span><i style="background:var(--wed)"></i>婚假</span>'+(c.t.indexOf('extra')>=0?'<span><i style="background:var(--violet)"></i>多请的假</span>':'')+'</div><div class="swipe">← 左右滑动看完整日历（颜色是她的假）</div>';
 }
 var WHO={her:'她',him:'他',both:'两人'};
-function ticket(l){var f=F[l[1]],dd=f.d.split('-');
+function ticket(l){var f=F[l[1]],dd=f.d.split('-'),href=f.g?G+f.g:f.u;
   return '<div class="tk"><div class="stub"><div class="mo">'+dd[0]+' 月</div><div class="dy">'+dd[1]+'</div><div class="who '+l[0]+'">'+WHO[l[0]]+'</div></div><div class="main">'+
    '<div class="leg"><div class="pt"><b>'+f.a+'</b><span>'+f.at+'</span></div><div class="mid">'+f.via+'</div><div class="pt r"><b>'+f.b+'</b><span>'+f.bt+'</span></div></div>'+
    '<div class="meta"><span class="fn">'+f.al+' · <b>'+f.fn+'</b></span><span class="p num">'+gbp(f.p)+(l[0]=='both'?' ×2':'')+'</span></div>'+
    (f.n?'<div class="note">'+f.n+'</div>':'')+
-   '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="'+G+f.g+'">实时查价（Google）</a><a class="btn alt" target="_blank" rel="noopener" href="'+f.c+'">实时查价（携程）</a></div></div></div>';
+   '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="'+href+'">实时查价（Google）</a><a class="btn alt" target="_blank" rel="noopener" href="'+f.c+'">实时查价（携程）</a></div></div></div>';
 }
-var NOSTAY={hk:'香港不过夜：她 12-31 早上到，当晚两人就出发。',la:'不住洛杉矶：元旦早上到，当晚飞拉斯维加斯。'};
-function stay(p,k){var id=p.stay[k];if(!id)return '<div class="stay none">'+NOSTAY[k]+'</div>';
-  var s=S[id],e=s[tier],h=H[e[0]];
-  var bk=BK+h.slug+'.zh-cn.html?checkin='+s.a+'&checkout='+s.b+'&group_adults=2&no_rooms=1&selected_currency=GBP';
-  return '<div class="stay"><div class="city">'+h.city+'</div><h4>'+h.nm+'</h4><p class="why">'+h.why+'</p>'+(e[4]?'<div class="note">'+e[4]+'</div>':'')+
-   '<div class="row"><span>'+s.lab+' · 价格快照每晚 '+gbp(e[1])+' 起</span><b class="num">'+gbp(e[1]*s.n)+'</b></div>'+
-   '<div class="chan"><span class="best">'+e[2]+' '+gbp(e[1])+'</span>'+e[3].map(function(c){return '<span>'+c[0]+' '+gbp(c[1])+'</span>'}).join('')+'</div>'+
-   '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="'+bk+'">实时查价（Booking）</a><a class="btn alt" target="_blank" rel="noopener" href="'+GH(h.area,s.al,s.bl)+'">实时比价（Google）</a></div></div>';
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function lday(iso){var x=iso.split('-');return (+x[2])+' '+MON[+x[1]-1]+' '+x[0]}
+function stay(s){var h=H[TH[s.c][tier]],r=srange(s,tier),n=0;s.parts.forEach(function(x){n+=x[1]});
+  var bk=BK+h.slug+'.zh-cn.html?checkin='+s.a+'&checkout='+(s.qb||s.b)+'&group_adults=2&no_rooms=1&selected_currency=GBP';
+  return '<div class="stay"><div class="city">'+h.city+'</div><h4>'+h.nm+'</h4><p class="why">'+h.why+'</p>'+(s.x?'<div class="note">'+s.x+'</div>':'')+
+   '<div class="row"><span>'+s.lab+'，'+n+' 晚 · 12-05 价格快照</span><b class="num">'+gbpR(r)+'</b></div>'+
+   '<div class="chan">'+s.parts.map(function(x){var q=R[x[0]],v=q[tier];return '<span>'+q.lab+' £'+v[0]+'–'+v[1]+' × '+x[1]+' 晚</span>'+(tier=='lux'&&q.luxn&&s.c=='lv'?'<span>'+q.luxn+'</span>':'')}).join('')+(h.fc?'<span class="best">'+h.fc+'</span>':'')+'</div>'+
+   '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="'+bk+'">实时查价（Booking）</a><a class="btn alt" target="_blank" rel="noopener" href="'+GH(h.area,lday(s.a),lday(s.qb||s.b))+'">实时比价（Google）</a></div></div>';
 }
 var IT=window.IT||null;
-var ITP={mid:[['hk_mid'],['la_3'],['lv_pre'],['ces_show'],['lv_post']],b:[['hk_b'],['la_3'],['lv_pre'],['ces_show'],['lv_post']],a:[['hk_a'],['la_3'],['lv_pre'],['ces_show'],['lv_post']],
- c:[['hk_a'],['la_0'],['lv_extra'],['lv_pre',['01-05']],['ces_show'],['lv_post']],d:[['hk_d'],['la_6'],['lv_pre'],['ces_show'],['lv_post']]};
-var CITY={hk:'香港',la:'洛杉矶',lv:'拉斯维加斯',ces:'拉斯维加斯 · CES'};
+var D14=['01-01','01-02','01-03','01-04'];
+var ITP={
+ A:[['hk_A'],['us_1230'],['lv_free'],['ces_show'],['lv_eve'],['ret_main']],
+ B:[['hk_B'],['us_1231B'],['lv_free',D14],['ces_show'],['lv_eve'],['ret_main']],
+ C:[['hk_C'],['us_1230'],['lv_free'],['ces_show'],['lv_eve'],['ret_main']],
+ D:[['hk_D'],['lv_free',D14],['ces_show'],['lv_eve'],['ret_D']],
+ E:[['hk_E'],['us_1230'],['lv_free'],['ces_show'],['lv_eve'],['ret_E']],
+ F:[['hk_F'],['ces_show',['01-06','01-07','01-08','01-09']],['lv_eve'],['ret_F']]};
+var CITY={hk:'香港',us:'洛杉矶 → 拉斯维加斯',lv:'拉斯维加斯',ces:'拉斯维加斯 · CES',ret:'回程'};
 var WDN={'12-26':'周六','12-27':'周日','12-28':'周一','12-29':'周二','12-30':'周三','12-31':'周四','01-01':'周五','01-02':'周六','01-03':'周日','01-04':'周一','01-05':'周二','01-06':'周三','01-07':'周四','01-08':'周五','01-09':'周六','01-10':'周日','01-11':'周一','01-12':'周二','01-13':'周三'};
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function linkify(t){return esc(t).replace(/((?:https?:\/\/|www\.)[A-Za-z0-9][A-Za-z0-9._~:\/\/?#\[\]@!$&'()*+;=%-]*|(?:[A-Za-z0-9-]+\.)+(?:com|org|gov|net|cn|edu)(?:\/[A-Za-z0-9._~:\/\/?#\[\]@!$&'()*+;=%-]*)?)/g,function(raw){var trail='';while(/[。，、；：）》)】\],.]+$/.test(raw)){trail=raw.slice(-1)+trail;raw=raw.slice(0,-1)}var href=/^www\./i.test(raw)||(!/^https?:\/\//i.test(raw)&&/\./.test(raw))?'https://'+raw:raw;return '<a class="inline-link" target="_blank" rel="noopener" href="'+href+'">'+raw+'</a>'+trail})}
@@ -389,20 +418,20 @@ function itin(p){if(!IT)return '';var days={},order=[],tips=[];
   return h}
 function renderEss(){if(!IT||!IT.essentials||!IT.essentials.length)return;
   $('essWrap').innerHTML='<div class="step"><i>✓</i><h2>出发前要办的事</h2></div><div class="box ess" style="margin-top:12px"><ul class="todo">'+IT.essentials.map(function(e){return '<li><b>'+esc(e.title)+'。</b>'+linkify(e.detail)+(okUrl(e.url)?' <a target="_blank" rel="noopener" href="'+esc(e.url)+'">官方页面</a>':'')+'</li>'}).join('')+'</ul></div>'}
-function renderDetail(){var p=byId(cur),f=fsum(p),s=ssum(p,tier);
-  $('detail').innerHTML='<div class="dhead"><h3>'+p.nm+' · '+tname()+'住宿</h3><p>'+p.lead+'</p><div class="split"><div class="tot"><b class="num">'+gbp(f.t+s)+'</b>合计 ≈ '+cny(f.t+s)+'</div><div><b class="num">'+gbp(f.t)+'</b>两人机票</div><div><b class="num">'+gbp(s)+'</b>住宿</div></div></div>'+
+function renderDetail(){var p=byId(cur),f=fsum(p),s=ssum(p,tier),v=[f.t+s[0],f.t+s[1]];
+  $('detail').innerHTML='<div class="dhead"><h3>'+p.nm+' · '+tname()+'住宿</h3><p>'+p.lead+'</p><div class="split"><div class="tot"><b class="num">'+gbpR(v)+'</b>合计 ≈ '+cnyR(v)+(p.more?'，另有还没查价的几晚':'')+'</div><div><b class="num">'+gbp(f.t)+'</b>两人机票</div><div><b class="num">'+gbpR(s)+'</b>住宿</div></div></div>'+
   '<div class="dbody"><div class="sec">假期怎么排</div>'+cal(p.cal)+
-  '<div class="sec">六张机票<small>她 '+gbp(f.h)+' · 他 '+gbp(f.m)+'</small></div>'+p.legs.map(ticket).join('')+
-  '<div class="sec">住宿<small>一间房两人</small></div>'+stay(p,'hk')+stay(p,'la')+stay(p,'lv')+
+  '<div class="sec">'+p.legs.length+' 张机票<small>她 '+gbp(f.h)+' · 他 '+gbp(f.m)+'</small></div>'+p.legs.map(ticket).join('')+(p.alt?'<p class="hint" style="margin:8px 0 0">'+p.alt+'</p>':'')+
+  '<div class="sec">住宿<small>一间房两人</small></div>'+p.stay.map(stay).join('')+'<div class="stay none">'+p.la+'</div>'+
   itin(p)+
   '<div class="sec">好处和代价</div><div class="pc"><div class="pro"><h4>好处</h4><ul>'+p.pro.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="con"><h4>代价</h4><ul>'+p.con.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div></div>';
 }
-function renderMatrix(){var min=Infinity;P.forEach(function(p){TIERS.forEach(function(t){min=Math.min(min,tot(p,t[0]))})});
-  $('matrix').innerHTML='<tr><th></th>'+TIERS.map(function(t){return '<th>'+t[1]+'</th>'}).join('')+'</tr>'+P.map(function(p){return '<tr><td class="l">'+p.nm+'</td>'+TIERS.map(function(t){var v=tot(p,t[0]);return '<td class="c'+(v==min?' min':'')+(p.id==cur&&t[0]==tier?' on':'')+'" data-id="'+p.id+'" data-t="'+t[0]+'">'+v.toLocaleString('en-GB')+'</td>'}).join('')+'</tr>'}).join('');
+function renderMatrix(){var min=Infinity;P.forEach(function(p){TIERS.forEach(function(t){min=Math.min(min,tot(p,t[0])[0])})});
+  $('matrix').innerHTML='<tr><th></th>'+TIERS.map(function(t){return '<th>'+t[1]+'</th>'}).join('')+'</tr>'+P.map(function(p){return '<tr><td class="l">'+p.sn+'</td>'+TIERS.map(function(t){var v=tot(p,t[0]);return '<td class="c'+(v[0]==min?' min':'')+(p.id==cur&&t[0]==tier?' on':'')+'" data-id="'+p.id+'" data-t="'+t[0]+'">'+n2(v[0])+'–'+n2(v[1])+(p.more?' +':'')+'</td>'}).join('')+'</tr>'}).join('');
 }
-function msg(){var p=byId(cur),v=tot(p,tier);return '我选「'+p.nm+'」行程 + 「'+tname()+'」住宿，两人机票加住宿约 '+gbp(v)+'（≈ '+cny(v)+'）。'}
+function msg(){var p=byId(cur),v=tot(p,tier);return '我选「'+p.nm+'」行程 + 「'+tname()+'」住宿，两人机票加住宿约 '+gbpR(v)+'（≈ '+cnyR(v)+'）'+(p.more?'，另有还没查价的香港住宿':'')+'。'}
 function renderBar(){var p=byId(cur),v=tot(p,tier);
-  $('barSel').textContent='已选：'+p.nm+' · '+tname()+'住宿';$('barTot').innerHTML=gbp(v)+'<span>≈ '+cny(v)+'</span>';}
+  $('barSel').textContent='已选：'+p.nm+' · '+tname()+'住宿';$('barTot').innerHTML=gbpR(v)+'<span>≈ '+cnyR(v)+'</span>';}
 function render(){renderPlans();renderTiers();renderDetail();renderMatrix();renderBar()}
 $('plans').addEventListener('click',function(e){var b=e.target.closest('.plan');if(!b)return;cur=b.getAttribute('data-id');render();$('s2').scrollIntoView({behavior:'smooth',block:'start'})});
 $('tiers').addEventListener('click',function(e){var b=e.target.closest('.tier');if(!b)return;tier=b.getAttribute('data-t');render();$('s3').scrollIntoView({behavior:'smooth',block:'start'})});
@@ -412,10 +441,12 @@ $('copy').addEventListener('click',function(){var t=msg(),b=this;
   function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){prompt('复制这句话发给他：',t)}document.body.removeChild(ta)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
 });
-var DP=[['26',373,'no'],['27',398,'no'],['28',592,''],['29',592,''],['30',686,''],['31',717,''],['1-1',859,'hot'],['1-2+',1039,'hot']];
-$('chart').innerHTML=DP.map(function(d){return '<div class="col '+d[2]+'"><b>£'+d[1]+'</b><i style="height:'+Math.round(d[1]/1039*130)+'px"></i><span>'+d[0]+'</span></div>'}).join('');
+var DP=[['12-29',690,'','洛杉矶'],['12-30',690,'','洛杉矶'],['12-31',1156,'hot','拉斯维加斯'],['1-5',1561,'hot','拉斯维加斯']];
+$('chart').style.gridTemplateColumns='repeat(4,1fr)';
+$('chart').innerHTML=DP.map(function(d){return '<div class="col '+d[2]+'"><b>£'+n2(d[1])+'</b><i style="height:'+Math.round(d[1]/1561*130)+'px"></i><span>'+d[0]+'<br>到'+d[3]+'</span></div>'}).join('');
 $('detail').addEventListener('click',function(e){var b=e.target.closest('.daytools button');if(!b)return;var o=b.getAttribute('data-open')=='1';[].forEach.call(document.querySelectorAll('#detail details.day'),function(d){d.open=o})});
 render();renderEss();
+
 </script>
 </body>
 </html>
