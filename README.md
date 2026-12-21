@@ -1,20 +1,18 @@
-# A trip around CES 2027: route options compared
+# A trip around CES 2027: the itinerary
 
 A private planning page for one trip, written in Chinese for the people travelling. Served at [ces.zhouyixiaoxiao.com](https://ces.zhouyixiaoxiao.com/).
 
 ## What it does
 
-- Sets several ways of making the same journey side by side, each with flights and lodging counted in.
-- Lets you choose in three steps, with the running total for the current choice kept in view.
-- Gives a day-by-day outline for the option you pick.
-- Dates every price. Fares and room rates are snapshots from the day they were checked, and the page says which day that was.
+- Lists what still needs booking, then a day-by-day outline, places to stay and a cost summary.
+- Dates every price. Fares and room rates are snapshots from the day they were checked.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `index.html` | The page: markup, styles and script |
-| `itin.js` | The itinerary data the page reads |
+| `index.html` | The current itinerary: markup and styles, no script |
+| `old.html`, `itin.js` | The earlier page comparing route options, kept for reference |
 | `CNAME`, `.nojekyll` | GitHub Pages settings |
 
 To view it locally, open `index.html` in a browser.
