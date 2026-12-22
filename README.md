@@ -4,18 +4,22 @@ A private planning page for one trip, written in Chinese for the people travelli
 
 ## What it does
 
-- Lists what still needs booking, then a day-by-day outline, places to stay and a cost summary.
-- Dates every price. Fares and room rates are snapshots from the day they were checked.
+- Opens on today's date and shows one day at a time, with map and booking links.
+- Has a CES page: what to see each day, side events, booth numbers and on-site tips.
+- Has a booking checklist. Ticks are kept in the browser's local storage and are not sent anywhere.
+- Lists costs. Fares and room rates are snapshots from the day they were checked.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `index.html` | The current itinerary: markup and styles, no script |
+| `build.py` | The trip data and the page template; writes `index.html` |
+| `style.css`, `app.js` | Styles and script, inlined into `index.html` by the build |
+| `index.html` | The built page. Edit `build.py` instead of this file |
 | `old.html`, `itin.js` | The earlier page comparing route options, kept for reference |
 | `CNAME`, `.nojekyll` | GitHub Pages settings |
 
-To view it locally, open `index.html` in a browser.
+To rebuild, run `python3 build.py` (standard library only), then open `index.html` in a browser.
 
 ## Notes
 

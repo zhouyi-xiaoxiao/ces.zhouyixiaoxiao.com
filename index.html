@@ -4,233 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f1b33">
+<meta name="color-scheme" content="light dark">
 <title>CES 2027 行程</title>
 <style>
 :root{
-  --night:#0f1b33; --night2:#1d2f57; --paper:#f6f1e8; --card:#fffdf8; --soft:#efe8da; --ink:#1d1b18; --mute:#766e62; --line:#e3dac9;
-  --gold:#c08a2e; --gold-soft:#f5e8cc; --coral:#d2553a; --coral-soft:#fae4dc; --green:#2c7a5a; --green-soft:#dff1e7;
-  --her:#c95f7f; --him:#3d79b8; --violet:#7a5bc6;
-  --work:#ddd5c6; --wk:#c5d1b9; --comp:#e0a030; --hol:#4f8fd0; --wed:#c95f7f;
-  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --shadow:0 1px 2px rgba(40,25,5,.05),0 10px 30px rgba(40,25,5,.07);
-}
-@media (prefers-color-scheme: dark){
-  :root{--paper:#0e1321;--card:#171f34;--soft:#1f2942;--ink:#f1ebdf;--mute:#9d978a;--line:#2c3652;--gold:#d9a548;--gold-soft:#3b3017;--coral-soft:#40211a;--green-soft:#17352a;--work:#3a4258;--wk:#465a45;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35)}
-}
+  --bg:#eef1f4;--card:#fff;--ink:#15202b;--mute:#54636f;--line:#d8dfe5;--link:#0a5fb4;
+  --cn:#47606e;--hk:#8a2f5c;--se:#0b6e69;--la:#b8480b;--sf:#a8322a;--lv:#5a38a6;
+  --ok:#17693f;--okb:#dff2e7;--no:#9c2f1c;--nob:#fbe5e0;--ask:#7a5200;--askb:#fbeecb;
+  --on:#fff;--tabh:60px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#10161c;--card:#1a232c;--ink:#e9eef2;--mute:#a3b0bb;--line:#2e3a45;--link:#7db8f5;
+  --cn:#4d6979;--hk:#97396a;--se:#0f7a74;--la:#bb4f14;--sf:#b23c33;--lv:#6b48bb;
+  --ok:#86d9ab;--okb:#173d29;--no:#ffac9a;--nob:#48211a;--ask:#f3cd74;--askb:#42330f}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:12px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-.wrap{max-width:780px;margin:0 auto;padding:0 16px}
-a{color:inherit}
-button{font:inherit;color:inherit}
-.num{font-variant-numeric:tabular-nums}
-.hero{background:radial-gradient(120% 90% at 88% 0%,#31467c 0%,var(--night2) 40%,var(--night) 100%);color:#f6efe0;padding:34px 0 60px;position:relative}
-.hero:after{content:"";position:absolute;inset:auto 0 -1px 0;height:32px;background:var(--paper);border-radius:28px 28px 0 0}
-.kicker{font-size:12px;letter-spacing:.22em;color:#e0b55c;font-weight:600}
-h1{font:700 32px/1.2 var(--serif);margin:10px 0 12px;letter-spacing:.02em}
-.hero p{color:#cfc8b8;margin:0;max-width:34em}
-.hero p b{color:#fff}
-.now{margin-top:18px;padding:11px 13px;border:1px solid rgba(224,181,92,.55);border-radius:12px;background:rgba(255,255,255,.08);color:#f6efe0;font-size:14px}
-.now b{color:#f2c96f}
-.route{margin:22px 0 0;width:100%;height:auto;display:block}
-.route text{font:600 19px var(--sans);fill:#eadfc8}
-.route .sm{font-weight:400;fill:#a3acc6;font-size:15px}
-.step{display:flex;align-items:center;gap:10px;margin:40px 0 4px}
-.step i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 14px/28px var(--sans);text-align:center;font-style:normal}
-h2{font:700 21px/1.3 var(--serif);margin:0}
-.hint{color:var(--mute);font-size:14px;margin:2px 0 14px}
-.plans{display:grid;gap:10px}
-.plan{display:grid;grid-template-columns:26px 1fr auto;gap:2px 10px;align-items:center;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
-.plan:active{transform:scale(.99)}
-.plan .rd{grid-row:1/3;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);position:relative}
-.plan.on{border-color:var(--gold);background:linear-gradient(0deg,var(--gold-soft),var(--card) 70%)}
-.plan.on .rd{border-color:var(--gold);background:var(--gold)}
-.plan.on .rd:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.plan .nm{font:700 18px/1.3 var(--serif)}
-.plan .ds{grid-column:2;font-size:13px;color:var(--mute)}
-.plan .pr{grid-row:1/3;grid-column:3;text-align:right;font:700 21px/1.1 var(--serif)}
-.plan .pr small{display:block;font:500 11px var(--sans);color:var(--mute);margin-top:4px}
-.badge{display:inline-block;font:600 11px var(--sans);padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;white-space:nowrap}
-.badge.rec{background:var(--green);color:#fff}.badge.extra{background:var(--violet);color:#fff}.badge.low{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tier{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;box-shadow:var(--shadow)}
-.tier b{display:block;font:700 17px var(--serif)}
-.tier span{display:block;font-size:12px;color:var(--mute);line-height:1.4;margin-top:2px}
-.tier em{display:block;font:700 15px var(--serif);font-style:normal;margin-top:6px}
-.tier.on{border-color:var(--gold);background:linear-gradient(0deg,var(--gold-soft),var(--card) 70%)}
-.detail{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.dhead{padding:18px 18px 16px;background:linear-gradient(135deg,var(--night2),var(--night));color:#f6efe0}
-.dhead h3{font:700 22px/1.25 var(--serif);margin:0 0 4px}
-.dhead p{margin:0;color:#c9c1b0;font-size:14px}
-.split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.split div{background:rgba(255,255,255,.09);border-radius:10px;padding:8px 10px;font-size:12px;color:#b3bacd}
-.split b{display:block;font:700 18px var(--serif);color:#fff}
-.split .tot{background:#e0b55c;color:#3a2a08}.split .tot b{color:#1d1503}
-.dbody{padding:16px 18px 20px}
-.sec{display:flex;justify-content:space-between;align-items:baseline;font:700 15px var(--sans);margin:24px 0 8px}
-.sec:first-child{margin-top:2px}
-.sec small{font:500 13px var(--sans);color:var(--mute)}
-.calw{overflow-x:auto;margin:0 -18px;padding:0 18px 4px;-webkit-overflow-scrolling:touch}
-.cal,.ev{display:grid;grid-template-columns:repeat(20,minmax(31px,1fr));gap:3px;min-width:660px}
-.d{border-radius:7px;padding:4px 0 5px;text-align:center;font-size:10px;line-height:1.3;background:var(--work)}
-.d b{display:block;font-size:13px}
-.d.wk{background:var(--wk)}.d.comp{background:var(--comp);color:#fff}.d.hol{background:var(--hol);color:#fff}.d.wed{background:var(--wed);color:#fff}.d.extra{background:var(--violet);color:#fff}
-.d.dim{opacity:.45}
-.ev{margin-top:4px}
-.ev span{font-size:11px;text-align:center;white-space:nowrap;color:var(--mute);border-top:2px solid var(--gold);padding-top:3px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:8px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
-.swipe{font-size:12px;color:var(--mute);margin-top:2px}
-.tk{display:grid;grid-template-columns:62px 1fr;background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:10px 0;position:relative}
-.tk .stub{border-right:2px dashed var(--line);padding:12px 6px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.tk .stub:before,.tk .stub:after{content:"";position:absolute;left:53px;width:18px;height:18px;border-radius:50%;background:var(--card);border:1px solid var(--line)}
-.tk .stub:before{top:-10px}.tk .stub:after{bottom:-10px}
-.tk .mo{font-size:11px;color:var(--mute)}
-.tk .dy{font:700 25px/1 var(--serif)}
-.who{font:700 11px var(--sans);border-radius:99px;padding:2px 0;color:#fff;margin:2px 6px 0}
-.who.her{background:var(--her)}.who.him{background:var(--him)}.who.both{background:var(--ink);color:var(--paper)}
-.tk .main{padding:12px 14px;min-width:0}
-.leg{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
-.leg .pt b{display:block;font:700 21px/1.1 var(--serif);letter-spacing:.03em}
-.leg .pt span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.leg .pt.r{text-align:right}
-.leg .mid{text-align:center;font-size:11px;color:var(--mute)}
-.leg .mid:before{content:"";display:block;border-top:1.5px dashed var(--gold);margin-bottom:6px}
-.meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:8px;font-size:13px}
-.meta .fn{color:var(--mute)}.meta .fn b{color:var(--ink);font-weight:600}
-.meta .p{font:700 18px var(--serif);white-space:nowrap}
-.note{font-size:12px;color:var(--coral);margin-top:4px}
-.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.btn{flex:1 1 120px;text-align:center;text-decoration:none;font:600 14px var(--sans);padding:10px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper)}
-.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
-.stay{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:14px;border-left:5px solid var(--gold)}
-.stay .city{font:600 12px var(--sans);letter-spacing:.1em;color:var(--gold)}
-.stay h4{font:700 18px/1.3 var(--serif);margin:2px 0 2px}
-.stay .why{font-size:13px;color:var(--mute);margin:0}
-.stay .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px}
-.stay .row span{font-size:13px;color:var(--mute)}
-.stay .row b{font:700 19px var(--serif);white-space:nowrap}
-.chan{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chan span{font-size:12px;background:var(--soft);border-radius:99px;padding:2px 9px;color:var(--mute)}
-.chan span.best{background:var(--green-soft);color:var(--green);font-weight:600}
-.stay.none{border-left-color:var(--line);color:var(--mute);font-size:14px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pc div{border-radius:12px;padding:10px 12px;font-size:14px}
-.pc .pro{background:var(--green-soft)}.pc .con{background:var(--coral-soft)}
-.pc h4{margin:0 0 4px;font:700 13px var(--sans)}
-.pc ul{margin:0;padding-left:18px}.pc li{margin:3px 0}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:separate;border-spacing:4px;font-size:14px}
-th{font:600 12px var(--sans);color:var(--mute);text-align:center;padding:2px}
-td.l{text-align:left;font:700 14px var(--serif);color:var(--ink);white-space:nowrap}
-td.c{text-align:center;background:var(--soft);border-radius:9px;padding:9px 2px;cursor:pointer;font-variant-numeric:tabular-nums;font-weight:600}
-td.c.min{background:var(--green-soft);color:var(--green)}
-td.c.on{background:var(--ink);color:var(--paper)}
-.chart{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;margin-top:6px}
-.col{text-align:center;font-size:11px;color:var(--mute)}
-.col i{display:block;border-radius:6px 6px 0 0;background:var(--gold);margin-top:3px}
-.col.no i{background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);border:1px solid var(--line)}
-.col.hot i{background:var(--coral)}
-.col b{color:var(--ink);font-variant-numeric:tabular-nums;display:block}
-.todo{list-style:none;padding:0;margin:0}
-.todo li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative;font-size:15px}
-.todo li:first-child{border-top:0}
-.todo li:before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:5px;border:2px solid var(--gold)}
-.day{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--paper);overflow:hidden}
-.day summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr 18px;gap:10px;align-items:center;padding:10px 12px}
-.day summary::-webkit-details-marker{display:none}
-.day .dt{text-align:center;border-radius:10px;background:var(--soft);padding:5px 0;line-height:1.15}
-.day .dt b{display:block;font:700 17px var(--serif)}
-.day .dt span{font-size:11px;color:var(--mute)}
-.day .hd b{display:block;font:700 15px/1.35 var(--sans)}
-.day .hd span{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.06em}
-.day .ar{color:var(--mute);transition:transform .15s}
-.day[open] .ar{transform:rotate(90deg)}
-.day .its{padding:2px 12px 12px 22px;border-top:1px dashed var(--line)}
-.it{position:relative;padding:10px 0 2px 16px;border-left:2px solid var(--line)}
-.it:before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
-.it .tm{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.it h5{margin:0;font:700 15px/1.4 var(--sans)}
-.it p{margin:2px 0 0;font-size:14px;color:var(--ink);opacity:.85}.it p a{color:var(--him);word-break:break-word}
-.it .ft{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:12px;color:var(--mute)}
-.it .ft a{color:var(--him);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-weight:600}
-.tips{background:var(--gold-soft);border-radius:12px;padding:10px 12px 10px 28px;margin:10px 0 0;font-size:14px}
-.tips li{margin:4px 0}.tips a{color:var(--him);word-break:break-word}
-.daytools{display:flex;gap:8px;margin:0 0 6px}
-.daytools button{border:1px solid var(--line);background:transparent;border-radius:99px;font-size:12px;padding:3px 12px;color:var(--mute);cursor:pointer}
-.ess a{color:var(--him);font-weight:600;text-decoration:none}
-footer{color:var(--mute);font-size:12px;padding:32px 0 20px;text-align:center}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--night);color:#f6efe0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25);z-index:9}
-.bar .in{display:flex;align-items:center;gap:12px}
-.bar .t{flex:1;min-width:0}
-.bar .t small{display:block;font-size:12px;color:#aab2c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .t b{font:700 20px/1.2 var(--serif)}
-.bar .t b span{font:500 13px var(--sans);color:#cfc8b8;margin-left:6px}
-.bar button{flex:none;border:0;border-radius:12px;background:#e0b55c;color:#221803;font-weight:700;font-size:15px;padding:12px 16px;cursor:pointer}
-@media (max-width:520px){.pc{grid-template-columns:1fr}h1{font-size:27px}.tier span{font-size:11px}}
-.evl{font-size:11px;color:var(--mute);margin-top:6px;font-weight:600}
-@media (max-width:520px){.bar .t b span{display:block;margin-left:0}td.c{font-size:12px}}
-table.alt{width:100%;border-collapse:collapse;font-size:14px}table.alt td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}table.alt small{color:var(--mute)}table.alt a{font-size:13px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:var(--link)}
+a,label,input{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+b,.tm,td,dd{font-variant-numeric:tabular-nums}
 
-.st{display:inline-block;font:600 11px var(--sans);padding:2px 8px;border-radius:99px;white-space:nowrap}
-.st.ok{background:var(--green-soft);color:var(--green)}.st.no{background:var(--coral-soft);color:var(--coral)}
-.pt{width:100%;border-collapse:collapse;border-spacing:0;font-size:14px}.pt td,.pt th{padding:9px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-.pt tr:first-child th,.pt tr:first-child td{border-top:0}.pt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pt tr.sum td{font-weight:700;background:var(--gold-soft)}.pt small{color:var(--mute);display:block}
-.big{font:700 28px/1.2 var(--serif);margin:4px 0}
-.hint.tight{margin:6px 0 0}
-body{padding-bottom:24px}.todo a{color:var(--him);font-weight:600}
-.day .hd .st{color:inherit}.day .hd .st.ok{color:var(--green)}.day .hd .st.no{color:var(--coral)}
+.top .w{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:10px}
+h1{font-size:19px;line-height:1.3}
+.top p{font-size:14px;color:var(--mute)}
+
+.tabs{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.tabs .w{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tabh);color:var(--mute);text-decoration:none;font-size:13px}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current]{color:var(--link);font-weight:600}
+main{padding-bottom:16px}
+footer{font-size:14px;color:var(--mute);padding-top:16px!important;padding-bottom:calc(var(--tabh) + 28px + env(safe-area-inset-bottom))!important}
+footer a{display:inline-block;padding:8px 0}
+.js .tab:not(.on){display:none}
+.tab,.day{scroll-margin-top:600px}
+
+.next{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--nob);color:var(--no);border-radius:12px;padding:11px 14px;text-decoration:none;margin-bottom:12px}
+.next span{font-size:14px}.next i,.cd i{font-style:normal;font-size:22px;line-height:1}
+
+.strip{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:2px 16px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.chip{--c:var(--cn);flex:none;width:66px;background:var(--card);border-radius:12px;border-bottom:4px solid var(--c);padding:7px 2px 6px;text-align:center;text-decoration:none;color:var(--ink);line-height:1.3}
+.chip .wd,.chip .sh{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.chip b{display:block;font-size:18px}
+.chip .full{display:none}
+.chip[aria-current]{background:var(--c);color:var(--on)}
+.chip[aria-current] span{color:var(--on)}
+.chip.today .wd{font-weight:700;color:var(--link)}
+.chip.today[aria-current] .wd{color:var(--on)}
+.c-hk{--c:var(--hk)!important}.c-se{--c:var(--se)!important}.c-la{--c:var(--la)!important}.c-sf{--c:var(--sf)!important}.c-lv{--c:var(--lv)!important}
+
+.day{--c:var(--cn);background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.js .day:not(.on){display:none}
+.day header{background:var(--c);color:var(--on);padding:15px 16px 16px}
+.day header p{font-size:15px}
+.day h2{font-size:23px;line-height:1.35;margin-top:2px}
+.tag{display:inline-block;font-size:14px;line-height:1.5;border-radius:6px;padding:2px 9px;margin-top:8px}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.no{background:var(--nob);color:var(--no)}.tag.ask{background:var(--askb);color:var(--ask)}
+.tl{padding:4px 16px}
+.tl li{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tm{font-size:15px;line-height:1.7;color:var(--c);font-weight:600}
+@media (prefers-color-scheme:dark){.tm{color:var(--ink)}}
+.tl h3{font-size:17px;line-height:1.5}
+.tl p,.ck p{font-size:15px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a,.opts a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;text-decoration:none;background:var(--card)}
+.pn{display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+.pn a{padding:13px 16px;text-decoration:none}
+
+#ces>h2,#book h2,#cost>h2{font-size:20px;line-height:1.4;margin:30px 0 2px}
+h2.big{font-size:26px!important;margin-top:6px!important}
+.lead{margin:4px 0 14px;max-width:36em}
+.sub{font-size:15px;color:var(--mute);margin-bottom:10px;max-width:40em}
+.note{font-size:15px;color:var(--mute);margin-top:12px;max-width:40em}
+.cds{background:var(--card);border-radius:16px;overflow:hidden}
+.cd{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:13px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.cd:first-child{border-top:0}
+.cd b{color:var(--lv);font-size:16px}
+@media (prefers-color-scheme:dark){.cd b{color:#c0a8f5}}
+.cd strong{display:block;font-size:17px;line-height:1.4}
+.cd span{font-size:15px;line-height:1.5;color:var(--mute)}.cd strong{color:var(--ink)}.cd i{color:var(--mute)}
+
+.cks{background:var(--card);border-radius:16px;margin-top:10px;padding:0 16px}
+.ck{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.ck:first-child{border-top:0}
+.ck input{width:26px;height:26px;margin:1px 0 0;accent-color:var(--ok)}
+.ck>div{min-width:0}
+.ck label{font-weight:600;cursor:pointer;display:inline-block;margin-right:10px}
+.price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ck.done label{text-decoration:line-through;color:var(--mute);font-weight:400}
+.ck.done p,.ck.done .links,.ck.done .opts,.ck.done .price{display:none}
+.opts{margin-top:8px}
+.opts li{display:grid;grid-template-columns:1fr auto auto;gap:0 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.opts small{grid-column:1/3;font-size:15px;color:var(--mute);line-height:1.5}
+.opts a{grid-column:3;grid-row:1/3}
+
+.booths{display:grid;gap:12px}
+.booth{background:var(--card);border-radius:16px;padding:14px 16px}
+.booth h3{font-size:17px}.booth p{font-size:15px;color:var(--mute);margin-bottom:6px}
+.booth dl div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
+.booth dd{font-weight:600}
+.tips{background:var(--card);border-radius:16px;padding:0 16px;margin-top:10px}
+.tips div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.tips div:first-child{border-top:0}
+.tips dt{font-weight:600}.tips dd{font-size:16px}
+
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;margin-top:8px;max-width:640px}
+td,th{padding:11px 16px;border-top:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}
+tr:first-child>*{border-top:0}tbody tr:first-child td{border-top:1px solid var(--line)}table:not(:has(thead)) tbody tr:first-child td{border-top:0}
+th{font-size:14px;color:var(--mute)}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+td small{display:block;font-size:14px;color:var(--mute)}
+.sum td{font-weight:700}
+
+@media (min-width:860px){
+  .top .w{padding-top:22px}h1{font-size:24px}
+  .tabs{position:sticky;top:0;border:0;border-bottom:1px solid var(--line);margin-bottom:20px;padding:0}
+  .tabs .w{display:flex;gap:8px;padding:0 16px}
+  .tabs a{flex-direction:row;gap:8px;height:52px;padding:0 16px;font-size:16px}
+  footer{padding-bottom:40px!important}
+  .js .daywrap{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+  .strip{flex-direction:column;gap:4px;margin:0;padding:0;overflow:visible}
+  .chip{width:auto;display:grid;grid-template-columns:40px 50px 1fr;gap:6px;align-items:baseline;text-align:left;border-bottom:0;border-left:5px solid var(--c);border-radius:8px;padding:6px 10px}
+  .chip b{font-size:16px}.chip .sh{display:none}.chip .full{display:block;font-size:15px}
+  .daylist{position:sticky;top:72px}
+  .day header{padding:20px 24px}.tl{padding:6px 24px}.tl li{grid-template-columns:100px 1fr}
+  .booths{grid-template-columns:1fr 1fr}
+  #book,#ces{max-width:760px}
+}
+html:not(.js) .strip{display:none}
+@media print{.tabs,.strip,.next,.pn,.links{display:none!important}.js .tab,.js .day{display:block!important}.day{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="kicker">HONEYMOON · CES 2027</div>
-  <h1>首尔、洛杉矶、旧金山，再去拉斯维加斯</h1>
-  <p>12 月 23 日出发，1 月 11 日从拉斯维加斯各自回家。到洛杉矶为止的机票已经订好，后面的机票和美国的酒店还没订。</p>
-  <div class="now"><b>12 月 21 日更新</b>　价格都是这天查的，除非另外注明；会变，以下单页面为准。</div>
-  <svg class="route" viewBox="0 0 720 150" role="img" aria-label="香港到首尔，再到洛杉矶、旧金山、拉斯维加斯">
-    <path d="M50 92 Q115 30 180 62" fill="none" stroke="#e0b55c" stroke-width="2.5"/>
-    <path d="M180 62 Q300 -20 420 88" fill="none" stroke="#e0b55c" stroke-width="2.5"/>
-    <path d="M420 88 Q470 30 530 50" fill="none" stroke="#e0b55c" stroke-width="2.5" stroke-dasharray="6 5"/>
-    <path d="M530 50 Q600 40 650 84" fill="none" stroke="#e0b55c" stroke-width="2.5" stroke-dasharray="6 5"/>
-    <g fill="#f6efe0"><circle cx="50" cy="92" r="6"/><circle cx="180" cy="62" r="6"/><circle cx="420" cy="88" r="6"/><circle cx="530" cy="50" r="6"/></g>
-    <circle cx="650" cy="84" r="8" fill="#e2664a"/>
-    <g text-anchor="middle"><text x="50" y="120">香港</text><text x="50" y="140" class="sm">12-28</text><text x="180" y="92">首尔</text><text x="180" y="112" class="sm">12-30</text><text x="420" y="118">洛杉矶</text><text x="420" y="138" class="sm">12-31</text><text x="530" y="82">旧金山</text><text x="530" y="102" class="sm">1-3</text><text x="645" y="114">拉斯维加斯</text><text x="645" y="134" class="sm">1-5</text></g>
-  </svg>
-</div></header>
-<main class="wrap">
-  <div class="step"><i>1</i><h2>现在要做的</h2></div>
-  <div class="box" style="margin-top:12px"><ul class="todo">
-    <li><b>订洛杉矶和旧金山的酒店。</b>两家都能先订、后免费取消，见下面第 3 栏。</li>
-    <li><b>订拉斯维加斯 1-5 到 1-10。</b>展会期间，越晚选择越少。</li>
-    <li><b>12-22 她登记 EVUS。</b>只用官网 <a href="https://www.evus.gov" target="_blank" rel="noopener">www.evus.gov</a>，31.75 美元，约 20 分钟。</li>
-    <li><b>买后面四段机票。</b>洛杉矶到旧金山、旧金山到拉斯维加斯、两人各自回家。</li>
-    <li><b>提前约：</b>环球影城 1-1 门票、恶魔岛、伯克利导览、红岩峡谷入园时段。</li>
-    <li><b>租车只租拉斯维加斯 1-10 到 1-11。</b>洛杉矶和旧金山坐地铁、打车。</li>
-  </ul></div>
-
-  <div class="step"><i>2</i><h2>每天怎么走</h2></div>
-  <p class="hint">点开看细节。时间都是当地时间。</p>
-  <details class="day"><summary><span class="dt"><b>12-23</b><span>周三</span></span><span class="hd"><b>他：伯明翰 → 伊斯坦布尔</b><span class="st ok">机票已订</span></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>13:35 伯明翰起飞（Pegasus），落在亚洲那边的萨比哈·格克琴机场（SAW）。</p></div><div class="it"><p>第二天从另一个机场（IST）走，今晚在塔克西姆一带住一夜。她在上海上班。</p></div></div></details><details class="day"><summary><span class="dt"><b>12-24</b><span>周四</span></span><span class="hd"><b>他：伊斯坦布尔 → 北京大兴</b><span class="st ok">机票已订</span></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>15:50 从伊斯坦布尔机场（IST）起飞，南航 CZ680。</p></div><div class="it"><p>从塔克西姆坐机场大巴到 IST 约 90 分钟，中午前出发。</p></div></div></details><details class="day"><summary><span class="dt"><b>12-25</b><span>周五</span></span><span class="hd"><b>两人到成都会合</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>他：05:45 到大兴，再飞成都双流（已订）。</p></div><div class="it"><p>她：下班后从上海飞成都。</p></div></div></details><details class="day"><summary><span class="dt"><b>12-26</b><span>周六</span></span><span class="hd"><b>成都 → 西昌</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>动车约 3 小时。</p></div></div></details><details class="day"><summary><span class="dt"><b>12-27</b><span>周日</span></span><span class="hd"><b>西昌</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>玩一天，晚上收拾行李。</p></div></div></details><details class="day"><summary><span class="dt"><b>12-28</b><span>周一</span></span><span class="hd"><b>西昌 → 广州 → 香港</b><span class="st ok">机票已订</span></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>飞广州白云（已订），再到广州南站坐高铁去香港西九龙。</p></div></div></details><details class="day"><summary><span class="dt"><b>12-29</b><span>周二</span></span><span class="hd"><b>香港</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>上午在湾仔办事，下午和晚上自由活动。</p></div></div></details><details class="day"><summary><span class="dt"><b>12-30</b><span>周三</span></span><span class="hd"><b>香港 → 首尔</b><span class="st ok">机票已订</span></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>查到的是 13:40 香港起飞、18:20 到仁川（Air Premia YP802），以票面为准。</p></div><div class="it"><p>晚上放下行李去光化门市集（到 22:00）和清溪川灯会（到 23:00）。</p></div><div class="it"><p>抵达前 3 天内填免费的韩国电子入境卡：<a href="https://www.e-arrivalcard.go.kr" target="_blank" rel="noopener">e-arrivalcard.go.kr</a></p></div></div></details><details class="day"><summary><span class="dt"><b>12-31</b><span>周四</span></span><span class="hd"><b>首尔 → 洛杉矶，跨年</b><span class="st ok">机票已订</span></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>最晚 10:00 离开首尔市区；13:20 仁川起飞（YP101），当天 07:20 到洛杉矶。</p></div><div class="it"><p>10:00 左右到酒店寄存行李，吃早午饭。</p></div><div class="it"><p>13:00 格里菲斯天文台，这天只开 12:00–17:00。</p></div><div class="it"><p>15:00 入住，睡到 19:30；20:00 吃跨年晚饭。</p></div><div class="it"><p>22:00 坐地铁 B 线去 Grand Park，免费，20:00–01:00；23:55 市政厅灯光投影，零点倒数。地铁当天免费，B 线通宵。</p></div><div class="it"><p>备选：环球影城跨年，21:00 到凌晨 02:00，零点有烟花，含在当天门票里；去了这个，1-1 就改成睡懒觉和海边。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-1</b><span>周五</span></span><span class="hd"><b>洛杉矶：环球影城</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>开放 09:00–20:00，跨年睡得晚就 10 点多到；先玩任天堂世界。坐地铁 B 线到 Universal City 站。</p></div><div class="it"><p>选这天是因为预测排队比 1-2 短一半（第三方预测）。</p></div><div class="it"><p>备选：早上 08:00 看玫瑰花车游行，环球影城放到 1-2。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-2</b><span>周六</span></span><span class="hd"><b>洛杉矶：盖蒂中心 + 海边</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>上午盖蒂中心，下午威尼斯海滩，圣莫尼卡看日落。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-3</b><span>周日</span></span><span class="hd"><b>洛杉矶 → 旧金山</b><span class="st no">还没订</span></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>参考航班：Alaska 10:50–12:22。</p></div><div class="it"><p>下午缆车、北滩、渔人码头。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-4</b><span>周一</span></span><span class="hd"><b>旧金山：伯克利 + 金门大桥</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>伯克利免费导览 09:30，要提前约。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-5</b><span>周二</span></span><span class="hd"><b>旧金山 → 拉斯维加斯</b><span class="st no">还没订</span></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>白天恶魔岛（要提前订）、渡轮大厦。</p></div><div class="it"><p>参考航班：Frontier 奥克兰 21:26–22:58。拉斯维加斯机场的胸卡柜台当天开到 24:00。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-6</b><span>周三</span></span><span class="hd"><b>CES 第一天 10:00–18:00</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>威尼斯人展区：创业公司、智能家居、数字健康。晚上 Sphere 联想主题演讲（凭胸卡现场领票）。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-7</b><span>周四</span></span><span class="hd"><b>CES 第二天 09:00–18:00</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>会展中心北馆企业 AI、南馆机器人；ARIA 的内容和营销。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-8</b><span>周五</span></span><span class="hd"><b>CES 第三天 09:00–18:00</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>Foundry 的 AI 展区、西馆汽车、中馆大品牌。晚上看秀。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-9</b><span>周六</span></span><span class="hd"><b>CES 最后一天 09:00–16:00</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>回访重点公司，晚上休息。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-10</b><span>周日</span></span><span class="hd"><b>红岩峡谷</b></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>早上在拉斯维加斯取车，开去红岩峡谷；08:00–17:00 开车进要提前预约，约 22 美元。</p></div><div class="it"><p>晚上逛大道，多住一晚。这天去上海的航班不好，所以 1-11 再走。</p></div></div></details><details class="day"><summary><span class="dt"><b>1-11</b><span>周一</span></span><span class="hd"><b>霓虹博物馆，晚上各自回家</b><span class="st no">还没订</span></span><span class="ar">›</span></summary><div class="its"><div class="it"><p>白天霓虹博物馆，傍晚还车。</p></div><div class="it"><p>他：23:42 JetBlue 经纽约到伦敦；或 22:20 维珍直飞，1-12 16:15 到。</p></div><div class="it"><p>她：23:59 American 经达拉斯，1-13 16:50 到上海浦东，1-14 上班。</p></div></div></details>
-
-  <div class="step"><i>3</i><h2>住哪里</h2></div>
-  <p class="hint">都是两人一间，都还没订。</p>
-  <div class="stay"><div class="city">首尔 · 12-30 到 12-31</div><h4>Fraser Place Central Seoul</h4><p class="why">首尔站步行 10–12 分钟，第二天去机场方便。Booking 8.8 分。</p><div class="row"><span>1 晚</span><b class="num">£136</b></div><div class="btns"><a class="btn" href="https://www.booking.com/searchresults.zh-cn.html?ss=Fraser+Place+Central+Seoul&amp;checkin=2026-12-30&amp;checkout=2026-12-31&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=GBP" target="_blank" rel="noopener">查价</a></div></div><div class="stay"><div class="city">洛杉矶 · 12-31 到 1-3</div><h4>Dunes Inn Sunset（好莱坞）</h4><p class="why">不租车也方便，去环球影城近。Booking 8.2 分。</p><div class="row"><span>3 晚，含税</span><b class="num">£436</b></div><div class="note">选写着「12 月 30 日前可免费取消、12 月 28 日前零付款」的大号床间。£397 那间要提前付款，22 日 15:01 之后就不能免费取消。</div><div class="btns"><a class="btn" href="https://www.booking.com/hotel/us/dunes-inn-sunset.zh-cn.html?checkin=2026-12-31&amp;checkout=2027-01-03&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=GBP" target="_blank" rel="noopener">去订</a></div></div><div class="stay"><div class="city">旧金山 · 1-3 到 1-5</div><h4>citizenM Union Square</h4><p class="why">联合广场，靠近地铁站。Booking 8.8 分。</p><div class="row"><span>2 晚，含税</span><b class="num">£222</b></div><div class="note">1 月 1 日前可免费取消，到店付款。查的时候还剩 5 间。</div><div class="btns"><a class="btn" href="https://www.booking.com/hotel/us/citizenm-san-francisco-union-square.zh-cn.html?checkin=2027-01-03&amp;checkout=2027-01-05&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=GBP" target="_blank" rel="noopener">去订</a></div></div><div class="stay"><div class="city">拉斯维加斯 · 1-5 到 1-10</div><h4>二选一：Harrah’s 或 Bluegreen Club 36</h4><p class="why">Harrah’s 位置好，走到威尼斯人展区 10–20 分钟，房间一般；Bluegreen 是一室套房，评分更高，去展馆要打车。</p><div class="row"><span>5 晚</span><b class="num">£1,212 / £863</b></div><div class="note">Harrah’s 到店另付度假村费约 £212。</div></div>
-
-  <div class="step"><i>4</i><h2>一共多少钱</h2></div>
-  <p class="hint">机票是单程、经济舱。1 美元按约 £0.75 折算。</p>
-  <div class="box"><small class="hint">还要花的，两人合计</small><div class="big num">约 £5,100–5,500</div>
-  <table class="pt"><tr><td>首尔 1 晚</td><td class="n">£136</td></tr><tr><td>洛杉矶 3 晚</td><td class="n">£436</td></tr><tr><td>洛杉矶 → 旧金山<small><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAX%20to%20SFO%20on%202027-01-03&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">查实时价</a></small></td><td class="n">£288</td></tr><tr><td>旧金山 2 晚</td><td class="n">£222</td></tr><tr><td>旧金山 → 拉斯维加斯<small><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20OAK%20to%20LAS%20on%202027-01-05&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">查实时价</a></small></td><td class="n">£148</td></tr><tr><td>拉斯维加斯 5 晚<small>按 Harrah’s，含度假村费</small></td><td class="n">£1,424</td></tr><tr><td>1-10 多住一晚<small>估</small></td><td class="n">£80</td></tr><tr><td>拉斯维加斯租车一天多<small><a href="https://www.kayak.co.uk/cars/LAS/2027-01-10-10h/2027-01-11-18h?sort=price_a" target="_blank" rel="noopener">查实时价</a> · 含保险和油（估）、红岩峡谷门票</small></td><td class="n">£170</td></tr><tr><td>他回伦敦<small><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAS%20to%20LHR%20on%202027-01-11&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">查实时价</a></small></td><td class="n">£343</td></tr><tr><td>她回上海<small><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAS%20to%20PVG%20on%202027-01-11&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">查实时价</a> · £461–514</small></td><td class="n">£487</td></tr><tr><td>环球影城、恶魔岛、EVUS<small>两人门票，EVUS 一份</small></td><td class="n">£328</td></tr>
-  <tr><td>吃饭和市内交通<small>估</small></td><td class="n">£1,000–1,400</td></tr></table></div>
-  <div class="box" style="margin-top:12px"><small class="hint">前半程的路费，每人</small>
-  <table class="pt"><tr><th>段</th><th class="n">他</th><th class="n">她</th></tr><tr><td>伯明翰 → 伊斯坦布尔<small>12-23</small></td><td class="n">£347</td><td class="n">–</td></tr><tr><td>伊斯坦布尔 → 大兴<small>12-24</small></td><td class="n">£902</td><td class="n">–</td></tr><tr><td>大兴 → 成都<small>12-25</small></td><td class="n">£165</td><td class="n">–</td></tr><tr><td>上海 → 成都<small>12-25，12-06 的价</small></td><td class="n">–</td><td class="n">£114</td></tr><tr><td>西昌 → 广州<small>12-28</small></td><td class="n">£106</td><td class="n">£106</td></tr><tr><td>广州 → 香港高铁<small>12-28，估</small></td><td class="n">£22</td><td class="n">£22</td></tr><tr><td>香港 → 首尔<small>12-30</small></td><td class="n">£158</td><td class="n">£158</td></tr><tr><td>首尔 → 洛杉矶<small>12-31</small></td><td class="n">£744</td><td class="n">£744</td></tr>
-  <tr class="sum"><td>合计</td><td class="n">£2,444</td><td class="n">£1,144</td></tr></table>
-  <p class="hint tight">这是现在再买的价格，不是当时实付的钱。伊斯坦布尔到大兴临近起飞，涨了很多。</p></div>
-  <p class="hint" style="margin-top:12px">全程两人约 £8,600–9,000。没算：伊斯坦布尔、成都、西昌、香港的住宿，成都到西昌的动车，行李费，看秀，购物。</p>
+<script>document.documentElement.classList.add('js')</script>
+<header class="top"><div class="w"><h1>CES 2027 行程</h1><p id="count">12/23 出发，1/11 回家</p></div></header>
+<nav class="tabs" aria-label="页面"><div class="w"><a href="#days" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>每天</span></a><a href="#ces" data-tab="ces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg><span>CES</span></a><a href="#book" data-tab="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>要订的</span></a><a href="#cost" data-tab="cost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4zM4 11h16M8 15h3"/></svg><span>花费</span></a></div></nav>
+<main class="w">
+<section class="tab" id="days">
+  <a class="next" id="next" href="#book" hidden><span>先办这件</span><b></b><i aria-hidden="true">›</i></a>
+  <div class="daywrap"><div class="strip" id="strip" aria-label="选日期"><a class="chip c-cn" href="#d-1223" data-day="d-1223" data-date="2026-12-23"><span class="wd">周三</span><b>12/23</b><span class="sh">出发</span><span class="full">他：伯明翰 → 伊斯坦布尔</span></a><a class="chip c-cn" href="#d-1224" data-day="d-1224" data-date="2026-12-24"><span class="wd">周四</span><b>12/24</b><span class="sh">路上</span><span class="full">他：伊斯坦布尔 → 北京大兴</span></a><a class="chip c-cn" href="#d-1225" data-day="d-1225" data-date="2026-12-25"><span class="wd">周五</span><b>12/25</b><span class="sh">成都</span><span class="full">两人到成都会合</span></a><a class="chip c-cn" href="#d-1226" data-day="d-1226" data-date="2026-12-26"><span class="wd">周六</span><b>12/26</b><span class="sh">西昌</span><span class="full">成都 → 西昌</span></a><a class="chip c-cn" href="#d-1227" data-day="d-1227" data-date="2026-12-27"><span class="wd">周日</span><b>12/27</b><span class="sh">西昌</span><span class="full">西昌玩一天</span></a><a class="chip c-hk" href="#d-1228" data-day="d-1228" data-date="2026-12-28"><span class="wd">周一</span><b>12/28</b><span class="sh">香港</span><span class="full">西昌 → 广州 → 香港</span></a><a class="chip c-hk" href="#d-1229" data-day="d-1229" data-date="2026-12-29"><span class="wd">周二</span><b>12/29</b><span class="sh">香港</span><span class="full">香港</span></a><a class="chip c-se" href="#d-1230" data-day="d-1230" data-date="2026-12-30"><span class="wd">周三</span><b>12/30</b><span class="sh">首尔</span><span class="full">香港 → 首尔</span></a><a class="chip c-la" href="#d-1231" data-day="d-1231" data-date="2026-12-31"><span class="wd">周四</span><b>12/31</b><span class="sh">跨年</span><span class="full">首尔 → 洛杉矶，跨年</span></a><a class="chip c-la" href="#d-0101" data-day="d-0101" data-date="2027-01-01"><span class="wd">周五</span><b>1/1</b><span class="sh">元旦</span><span class="full">洛杉矶：环球影城，或换别的</span></a><a class="chip c-la" href="#d-0102" data-day="d-0102" data-date="2027-01-02"><span class="wd">周六</span><b>1/2</b><span class="sh">海边</span><span class="full">洛杉矶：盖蒂中心 + 海边</span></a><a class="chip c-sf" href="#d-0103" data-day="d-0103" data-date="2027-01-03"><span class="wd">周日</span><b>1/3</b><span class="sh">旧金山</span><span class="full">洛杉矶 → 旧金山</span></a><a class="chip c-sf" href="#d-0104" data-day="d-0104" data-date="2027-01-04"><span class="wd">周一</span><b>1/4</b><span class="sh">伯克利</span><span class="full">旧金山：伯克利 + 金门大桥</span></a><a class="chip c-lv" href="#d-0105" data-day="d-0105" data-date="2027-01-05"><span class="wd">周二</span><b>1/5</b><span class="sh">飞赌城</span><span class="full">旧金山 → 拉斯维加斯</span></a><a class="chip c-lv" href="#d-0106" data-day="d-0106" data-date="2027-01-06"><span class="wd">周三</span><b>1/6</b><span class="sh">CES ①</span><span class="full">CES 第一天：智能家居</span></a><a class="chip c-lv" href="#d-0107" data-day="d-0107" data-date="2027-01-07"><span class="wd">周四</span><b>1/7</b><span class="sh">CES ②</span><span class="full">CES 第二天：大品牌和 AI</span></a><a class="chip c-lv" href="#d-0108" data-day="d-0108" data-date="2027-01-08"><span class="wd">周五</span><b>1/8</b><span class="sh">CES ③</span><span class="full">CES 第三天：创业公司和 AI</span></a><a class="chip c-lv" href="#d-0109" data-day="d-0109" data-date="2027-01-09"><span class="wd">周六</span><b>1/9</b><span class="sh">CES ④</span><span class="full">CES 最后一天：补漏和看秀</span></a><a class="chip c-lv" href="#d-0110" data-day="d-0110" data-date="2027-01-10"><span class="wd">周日</span><b>1/10</b><span class="sh">红岩</span><span class="full">红岩峡谷</span></a><a class="chip c-lv" href="#d-0111" data-day="d-0111" data-date="2027-01-11"><span class="wd">周一</span><b>1/11</b><span class="sh">回家</span><span class="full">霓虹博物馆，晚上各自回家</span></a></div>
+  <div class="daylist"><article class="day c-cn" id="d-1223"><header><p>12 月 23 日　周三　路上</p><h2>他：伯明翰 → 伊斯坦布尔</h2><span class="tag ok">机票已订</span></header><ol class="tl"><li><span class="tm">13:35</span><div><h3>伯明翰起飞</h3><p>Pegasus 航空，落在亚洲那边的萨比哈·格克琴机场（SAW）。</p></div></li><li><span class="tm">晚上</span><div><h3>住塔克西姆一带</h3><p>明天从另一个机场走，今晚在市区住一夜。她在上海上班。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Taksim%20Square%20Istanbul" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><span></span><a href="#d-1224">后一天 ›</a></nav></article><article class="day c-cn" id="d-1224"><header><p>12 月 24 日　周四　路上</p><h2>他：伊斯坦布尔 → 北京大兴</h2><span class="tag ok">机票已订</span></header><ol class="tl"><li><span class="tm">中午前</span><div><h3>从塔克西姆去机场</h3><p>坐机场大巴到伊斯坦布尔机场（IST），约 90 分钟。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Istanbul%20Airport%20IST" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">15:50</span><div><h3>伊斯坦布尔起飞</h3><p>南航 CZ680，第二天 05:45 到大兴。</p></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1223">‹ 前一天</a><a href="#d-1225">后一天 ›</a></nav></article><article class="day c-cn" id="d-1225"><header><p>12 月 25 日　周五　路上</p><h2>两人到成都会合</h2></header><ol class="tl"><li><span class="tm">05:45</span><div><h3>他到北京大兴</h3><p>再飞成都双流，机票已订。</p></div></li><li><span class="tm">晚上</span><div><h3>她从上海飞成都</h3><p>下班后出发。</p></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1224">‹ 前一天</a><a href="#d-1226">后一天 ›</a></nav></article><article class="day c-cn" id="d-1226"><header><p>12 月 26 日　周六　路上</p><h2>成都 → 西昌</h2></header><ol class="tl"><li><span class="tm">白天</span><div><h3>坐动车去西昌</h3><p>约 3 小时。</p></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1225">‹ 前一天</a><a href="#d-1227">后一天 ›</a></nav></article><article class="day c-cn" id="d-1227"><header><p>12 月 27 日　周日　路上</p><h2>西昌玩一天</h2></header><ol class="tl"><li><span class="tm">晚上</span><div><h3>收拾行李</h3><p>明天开始连着赶路，羽绒服放随身行李。</p></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1226">‹ 前一天</a><a href="#d-1228">后一天 ›</a></nav></article><article class="day c-hk" id="d-1228"><header><p>12 月 28 日　周一　香港</p><h2>西昌 → 广州 → 香港</h2><span class="tag ok">机票已订</span></header><ol class="tl"><li><span class="tm">白天</span><div><h3>飞广州白云</h3><p>机票已订。</p></div></li><li><span class="tm">落地后</span><div><h3>高铁去香港西九龙</h3><p>从广州南站上车。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hong%20Kong%20West%20Kowloon%20Station" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1227">‹ 前一天</a><a href="#d-1229">后一天 ›</a></nav></article><article class="day c-hk" id="d-1229"><header><p>12 月 29 日　周二　香港</p><h2>香港</h2></header><ol class="tl"><li><span class="tm">上午</span><div><h3>湾仔办事</h3><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Wan%20Chai%20Hong%20Kong" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">下午</span><div><h3>自由活动</h3></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1228">‹ 前一天</a><a href="#d-1230">后一天 ›</a></nav></article><article class="day c-se" id="d-1230"><header><p>12 月 30 日　周三　首尔</p><h2>香港 → 首尔</h2><span class="tag ok">机票已订</span></header><ol class="tl"><li><span class="tm">13:40</span><div><h3>香港起飞</h3><p>Air Premia YP802，18:20 到仁川。起飞时间以票面为准。</p></div></li><li><span class="tm">20:30 前后</span><div><h3>到首尔站，放行李</h3><p>酒店还没订。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Seoul%20Station" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">到 22:00</span><div><h3>光化门市集</h3><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Gwanghwamun%20Square%20Seoul" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">到 23:00</span><div><h3>清溪川灯会</h3><p>冬天零下，穿厚一点。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheonggyecheon%20Plaza%20Seoul" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1229">‹ 前一天</a><a href="#d-1231">后一天 ›</a></nav></article><article class="day c-la" id="d-1231"><header><p>12 月 31 日　周四　洛杉矶</p><h2>首尔 → 洛杉矶，跨年</h2><span class="tag ok">机票已订</span></header><ol class="tl"><li><span class="tm">10:00 前</span><div><h3>离开首尔市区</h3><p>值机柜台起飞前 1 小时关闭。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Incheon%20Airport%20Terminal%201" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">13:20</span><div><h3>仁川起飞</h3><p>YP101。</p></div></li><li><span class="tm">07:20</span><div><h3>到洛杉矶</h3><p>还是 12 月 31 日早上。下面都是洛杉矶时间。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Los%20Angeles%20International%20Airport" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">10:00</span><div><h3>酒店寄存行李</h3><p>吃早午饭。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Dunes%20Inn%20Sunset%205625%20Sunset%20Blvd%20Los%20Angeles" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">13:00</span><div><h3>格里菲斯天文台</h3><p>看好莱坞标志。这天只开 12:00–17:00。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Griffith%20Observatory" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">15:00</span><div><h3>入住，睡到 19:30</h3></div></li><li><span class="tm">20:00</span><div><h3>跨年晚饭</h3><p>餐厅还没选，四家候选在「要订的」里。</p></div></li><li><span class="tm">22:00</span><div><h3>坐地铁去 Grand Park</h3><p>B 线，这天免费，通宵有车。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Gloria%20Molina%20Grand%20Park%20Los%20Angeles" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">23:55</span><div><h3>市政厅灯光投影，零点倒数</h3><p>免费，20:00–01:00。</p></div></li><li><span class="tm">备选</span><div><h3>环球影城跨年</h3><p>21:00 到凌晨 02:00，零点有烟花，含在当天门票里。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Universal%20Studios%20Hollywood" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1230">‹ 前一天</a><a href="#d-0101">后一天 ›</a></nav></article><article class="day c-la" id="d-0101"><header><p>1 月 1 日　周五　洛杉矶</p><h2>洛杉矶：环球影城，或换别的</h2><span class="tag ask">还没定</span></header><ol class="tl"><li><span class="tm">10:00</span><div><h3>环球影城</h3><p>开 09:00–20:00，先玩任天堂世界。坐地铁 B 线到 Universal City 站。门票约 155 美元一人。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Universal%20Studios%20Hollywood" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">不想去</span><div><h3>换成睡懒觉加海边</h3><p>圣莫尼卡和威尼斯海滩放今天，明天就只去盖蒂中心，轻松很多。盖蒂今天关门。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Santa%20Monica%20Pier" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">想早起</span><div><h3>玫瑰花车游行</h3><p>08:00 开始，路边免费看，坐地铁 A 线去帕萨迪纳。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rose%20Parade%20Colorado%20Blvd%20Pasadena" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-1231">‹ 前一天</a><a href="#d-0102">后一天 ›</a></nav></article><article class="day c-la" id="d-0102"><header><p>1 月 2 日　周六　洛杉矶</p><h2>洛杉矶：盖蒂中心 + 海边</h2></header><ol class="tl"><li><span class="tm">上午</span><div><h3>盖蒂中心</h3><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Getty%20Center%20Los%20Angeles" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">下午</span><div><h3>威尼斯海滩</h3><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Venice%20Beach%20Boardwalk" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">傍晚</span><div><h3>圣莫尼卡看日落</h3><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Santa%20Monica%20Pier" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0101">‹ 前一天</a><a href="#d-0103">后一天 ›</a></nav></article><article class="day c-sf" id="d-0103"><header><p>1 月 3 日　周日　旧金山</p><h2>洛杉矶 → 旧金山</h2><span class="tag no">机票还没订</span></header><ol class="tl"><li><span class="tm">10:50</span><div><h3>参考航班：Alaska</h3><p>12:22 到。</p><div class="links"><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAX%20to%20SFO%20on%202027-01-03&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">查票价</a></div></div></li><li><span class="tm">下午</span><div><h3>缆车、北滩、渔人码头</h3><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fishermans%20Wharf%20San%20Francisco" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0102">‹ 前一天</a><a href="#d-0104">后一天 ›</a></nav></article><article class="day c-sf" id="d-0104"><header><p>1 月 4 日　周一　旧金山</p><h2>旧金山：伯克利 + 金门大桥</h2></header><ol class="tl"><li><span class="tm">09:30</span><div><h3>伯克利免费导览</h3><p>要提前约。</p><div class="links"><a href="https://visit.berkeley.edu/campus-tours/free-guided-walking-tours" target="_blank" rel="noopener">预约</a></div></div></li><li><span class="tm">下午</span><div><h3>金门大桥</h3><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Golden%20Gate%20Bridge%20Welcome%20Center" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0103">‹ 前一天</a><a href="#d-0105">后一天 ›</a></nav></article><article class="day c-lv" id="d-0105"><header><p>1 月 5 日　周二　拉斯维加斯</p><h2>旧金山 → 拉斯维加斯</h2><span class="tag no">机票还没订</span></header><ol class="tl"><li><span class="tm">白天</span><div><h3>恶魔岛、渡轮大厦</h3><p>恶魔岛要提前买票。</p><div class="links"><a href="https://alcatrazcitycruises.com/" target="_blank" rel="noopener">订恶魔岛</a><a href="https://www.google.com/maps/search/?api=1&amp;query=San%20Francisco%20Ferry%20Building" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">21:26</span><div><h3>参考航班：Frontier</h3><p>奥克兰机场起飞，22:58 到。</p><div class="links"><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20OAK%20to%20LAS%20on%202027-01-05&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">查票价</a></div></div></li><li><span class="tm">24:00 前</span><div><h3>在机场领胸卡</h3><p>两人各带护照和注册二维码。晚点了就明早再领。</p></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0104">‹ 前一天</a><a href="#d-0106">后一天 ›</a></nav></article><article class="day c-lv" id="d-0106"><header><p>1 月 6 日　周三　拉斯维加斯</p><h2>CES 第一天：智能家居</h2></header><ol class="tl"><li><span class="tm">10:00</span><div><h3>开馆，先领 Sphere 的票</h3><p>威尼斯人展馆 1 层，10:30–12:00 发票。凭胸卡一人一张，不能代领。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Venetian%20Expo" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">11:00</span><div><h3>2 层智能家居</h3><p>Aqara、Ecovacs、SwitchBot、Govee 都在这层，展位号见「CES」。</p></div></li><li><span class="tm">14:00</span><div><h3>万 AIChef 厨电发布</h3><p>现场做菜试吃，要先报名。没批就继续逛。</p><div class="links"><a href="https://luma.com/evnq1ew1" target="_blank" rel="noopener">报名</a></div></div></li><li><span class="tm">15:30</span><div><h3>走天桥去 Sphere</h3><p>先看展示，16:45 入座，17:00 联想主题演讲。17:30 以后不让进。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sphere%20Las%20Vegas" target="_blank" rel="noopener">地图</a><a href="https://www.ces.tech/lenovo" target="_blank" rel="noopener">官方说明</a></div></div></li><li><span class="tm">18:30</span><div><h3>吃晚饭</h3><p>Home Assistant 那场只有小食，先吃饱。</p></div></li><li><span class="tm">20:00</span><div><h3>Home Assistant 团队见面会</h3><p>就在威尼斯人里面的 Rockhouse。带护照。</p><div class="links"><a href="https://luma.com/bm6twcfq" target="_blank" rel="noopener">报名</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Rockhouse%20Las%20Vegas%20Grand%20Canal%20Shoppes" target="_blank" rel="noopener">地图</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0105">‹ 前一天</a><a href="#d-0107">后一天 ›</a></nav></article><article class="day c-lv" id="d-0107"><header><p>1 月 7 日　周四　拉斯维加斯</p><h2>CES 第二天：大品牌和 AI</h2></header><ol class="tl"><li><span class="tm">09:00</span><div><h3>会展中心中馆</h3><p>人最少的时候先看 LG、TCL、海信、石头。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Las%20Vegas%20Convention%20Center%20Central%20Hall" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">13:00</span><div><h3>北馆：企业 AI</h3><p>在馆里吃午饭，再慢慢看。</p></div></li><li><span class="tm">16:00</span><div><h3>坐 Tech Express 去威尼斯人</h3><p>免费班车，约 10 分钟一班，在中央广场上车。</p></div></li><li><span class="tm">17:00</span><div><h3>CES 官方智能家居酒会</h3><p>威尼斯人 Casanova 504，17:00–19:00，凭胸卡进。</p><div class="links"><a href="https://www.ces.tech/topics/smart-home/" target="_blank" rel="noopener">官方页面</a></div></div></li><li><span class="tm">19:00</span><div><h3>GBI 出海峰会</h3><p>18:00 签到，19:00 开场。批准以后才知道地址。</p><div class="links"><a href="https://luma.com/vxsi69qh" target="_blank" rel="noopener">报名</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0106">‹ 前一天</a><a href="#d-0108">后一天 ›</a></nav></article><article class="day c-lv" id="d-0108"><header><p>1 月 8 日　周五　拉斯维加斯</p><h2>CES 第三天：创业公司和 AI</h2></header><ol class="tl"><li><span class="tm">08:00</span><div><h3>Physical & Digital 早餐</h3><p>智能硬件圈子，到 10:00。没批就睡晚一点。</p><div class="links"><a href="https://luma.com/ci9v7d63" target="_blank" rel="noopener">报名</a></div></div></li><li><span class="tm">10:30</span><div><h3>Eureka Park 创业公司</h3><p>威尼斯人展馆 1 层 G 厅，最容易看到新奇东西。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Venetian%20Expo" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">14:30</span><div><h3>CES Foundry：AI 专区</h3><p>在 Fontainebleau 酒店，今天是最后一天，18:00 关。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fontainebleau%20Las%20Vegas" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">19:15</span><div><h3>无界出海：创始人之夜</h3><p>中英双语，到 21:45。批准以后才知道地址。</p><div class="links"><a href="https://luma.com/090sm79h" target="_blank" rel="noopener">报名</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0107">‹ 前一天</a><a href="#d-0109">后一天 ›</a></nav></article><article class="day c-lv" id="d-0109"><header><p>1 月 9 日　周六　拉斯维加斯</p><h2>CES 最后一天：补漏和看秀</h2></header><ol class="tl"><li><span class="tm">09:00</span><div><h3>会展中心西馆：汽车</h3><p>自动驾驶和电动车，适合拍照。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Las%20Vegas%20Convention%20Center%20West%20Hall" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">11:00</span><div><h3>回访最想再聊的两三家</h3><p>今天 16:00 闭馆，有的展位会提前收，重要的中午前看完。</p></div></li><li><span class="tm">下午</span><div><h3>回酒店休息</h3></div></li><li><span class="tm">17:00</span><div><h3>可选：收尾散步</h3><p>staaake 组织的 AI 科技散步，永利的 Urth Caffé 集合，免费，约一小时。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Urth%20Caffe%20Wynn%20Las%20Vegas" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">晚上</span><div><h3>看一场秀</h3><p>Sphere《绿野仙踪》约 99–136 美元，太阳马戏《O》约 121–147 美元，场次要再查。</p></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0108">‹ 前一天</a><a href="#d-0110">后一天 ›</a></nav></article><article class="day c-lv" id="d-0110"><header><p>1 月 10 日　周日　拉斯维加斯</p><h2>红岩峡谷</h2></header><ol class="tl"><li><span class="tm">早上</span><div><h3>取车，开去红岩峡谷</h3><p>08:00–17:00 开车进要提前约，约 22 美元。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Red%20Rock%20Canyon%20National%20Conservation%20Area" target="_blank" rel="noopener">地图</a><a href="https://www.kayak.co.uk/cars/LAS/2027-01-10-10h/2027-01-11-18h?sort=price_a" target="_blank" rel="noopener">查租车</a></div></div></li><li><span class="tm">晚上</span><div><h3>逛大道</h3><p>多住一晚。今天去上海的航班不好，明天再走。</p></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0109">‹ 前一天</a><a href="#d-0111">后一天 ›</a></nav></article><article class="day c-lv" id="d-0111"><header><p>1 月 11 日　周一　拉斯维加斯</p><h2>霓虹博物馆，晚上各自回家</h2><span class="tag no">机票还没订</span></header><ol class="tl"><li><span class="tm">白天</span><div><h3>霓虹博物馆</h3><p>傍晚还车。</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Neon%20Museum%20Las%20Vegas" target="_blank" rel="noopener">地图</a></div></div></li><li><span class="tm">22:20</span><div><h3>他：维珍直飞伦敦</h3><p>1/12 16:15 到。或 23:42 JetBlue 经纽约，便宜一些。</p><div class="links"><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAS%20to%20LHR%20on%202027-01-11&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">查票价</a></div></div></li><li><span class="tm">23:59</span><div><h3>她：American 经达拉斯</h3><p>1/13 16:50 到上海浦东，1/14 上班。</p><div class="links"><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAS%20to%20PVG%20on%202027-01-11&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">查票价</a></div></div></li></ol><nav class="pn" aria-label="前后一天"><a href="#d-0110">‹ 前一天</a><span></span></nav></article></div></div>
+</section>
+<section class="tab" id="ces">
+  <h2 class="big">CES 怎么逛</h2>
+  <p class="lead">两个人一起走。每天只逛一片，别在两个场馆之间来回跑；上午看最想看的，下午四点以后留给活动和聊天。</p>
+  <div class="cds"><a class="cd" href="#d-0106"><b>1/6 三</b><span><strong>智能家居 + Sphere</strong>10:00–18:00。全天在威尼斯人一带，不用坐车</span><i aria-hidden="true">›</i></a><a class="cd" href="#d-0107"><b>1/7 四</b><span><strong>大品牌 + 官方智能家居酒会</strong>09:00–18:00。白天会展中心，傍晚回威尼斯人</span><i aria-hidden="true">›</i></a><a class="cd" href="#d-0108"><b>1/8 五</b><span><strong>创业公司 + AI</strong>09:00–18:00。Foundry 只开到今天</span><i aria-hidden="true">›</i></a><a class="cd" href="#d-0109"><b>1/9 六</b><span><strong>汽车、补漏、看秀</strong>09:00–16:00。重要的中午前看完</span><i aria-hidden="true">›</i></a></div>
+  <h2>周边活动报名</h2>
+  <p class="sub">都免费。每场两个人各报一次，报好打勾。要审核的只批了一个人，就两个人都不去。</p>
+  <ul class="cks"><li class="ck"><input type="checkbox" id="k-ev-ha" data-k="ev-ha"><div><label for="k-ev-ha">Home Assistant 团队见面会</label><p>1/6 周三 20:00<br>智能家居。不用审核，12/22 只剩 14 个名额，先报这个</p><div class="links"><a href="https://luma.com/bm6twcfq" target="_blank" rel="noopener">去报名</a></div></div></li><li class="ck"><input type="checkbox" id="k-ev-chef" data-k="ev-chef"><div><label for="k-ev-chef">万 AIChef 厨电发布和试吃</label><p>1/6 周三 14:00<br>要审核</p><div class="links"><a href="https://luma.com/evnq1ew1" target="_blank" rel="noopener">去报名</a></div></div></li><li class="ck"><input type="checkbox" id="k-ev-gbi" data-k="ev-gbi"><div><label for="k-ev-gbi">GBI 出海峰会</label><p>1/7 周四 18:00<br>品牌出海，中英双语。要审核，要领英和微信号</p><div class="links"><a href="https://luma.com/vxsi69qh" target="_blank" rel="noopener">去报名</a></div></div></li><li class="ck"><input type="checkbox" id="k-ev-pd" data-k="ev-pd"><div><label for="k-ev-pd">Physical & Digital 早餐</label><p>1/8 周五 08:00<br>智能硬件。要审核，要领英</p><div class="links"><a href="https://luma.com/ci9v7d63" target="_blank" rel="noopener">去报名</a></div></div></li><li class="ck"><input type="checkbox" id="k-ev-bb" data-k="ev-bb"><div><label for="k-ev-bb">无界出海：创始人之夜</label><p>1/8 周五 19:15<br>深科技出海，中英双语。要审核，要微信号</p><div class="links"><a href="https://luma.com/090sm79h" target="_blank" rel="noopener">去报名</a></div></div></li></ul>
+  <p class="note">另有 1/7 周四 17:00 的 CES 官方智能家居酒会，凭胸卡进，在威尼斯人 Casanova 504。</p>
+  <h2>智能家居展位号</h2>
+  <p class="sub">展位号 12 月 22 日从官方名录查的。</p>
+  <div class="booths"><div class="booth"><h3>威尼斯人展馆 2 层</h3><p>1 月 6 日看</p><dl><div><dt>Aqara</dt><dd>51244</dd></div><div><dt>Ecovacs 科沃斯</dt><dd>51423</dd></div><div><dt>SwitchBot</dt><dd>52755</dd></div><div><dt>Govee</dt><dd>52832</dd></div><div><dt>Reolink</dt><dd>52739</dd></div><div><dt>Withings</dt><dd>53423</dd></div></dl></div><div class="booth"><h3>会展中心中馆</h3><p>1 月 7 日看</p><dl><div><dt>LG</dt><dd>21108</dd></div><div><dt>TCL</dt><dd>25008</dd></div><div><dt>Hisense 海信</dt><dd>27300</dd></div><div><dt>Roborock 石头</dt><dd>24108</dd></div><div><dt>Tuya 涂鸦</dt><dd>23036</dd></div><div><dt>Insta360</dt><dd>20154</dd></div></dl></div></div>
+  <h2>到现场用得上</h2>
+  <dl class="tips">
+    <div><dt>胸卡</dt><dd>本人带护照和注册二维码。机场就能领：1/5 和 1/6 都是 07:00–24:00。</dd></div>
+    <div><dt>包</dt><dd>每人最多两个，每个不超过 30×43×15 厘米，不能带轮子。</dd></div>
+    <div><dt>Sphere 演讲票</dt><dd>1/6 当天领：威尼斯人 10:30–12:00，会展中心西馆 10:30–13:30。领完为止。</dd></div>
+    <div><dt>两馆之间</dt><dd>坐免费的 Tech Express。单轨不到威尼斯人。</dd></div>
+    <div><dt>打车</dt><dd>18:00 闭馆后最贵也最慢，走开十分钟再叫，或者晚点走。</dd></div>
+    <div><dt>吃饭</dt><dd>馆里又贵又排队，11:30 前或 13:30 后吃。带水杯，馆里有接水的地方。</dd></div>
+    <div><dt>穿</dt><dd>最舒服的鞋。白天室外十几度，馆里偏凉，加一件外套。</dd></div>
+    <div><dt>聊天</dt><dd>名片多带。聊完马上拍一张展位照片，晚上才对得上人。</dd></div>
+  </dl>
+</section>
+<section class="tab" id="book">
+  <h2 class="big">要订的</h2>
+  <p class="lead" id="left">订好就打勾。</p>
+  <section><h2>现在就办</h2><p class=sub>越晚越贵，或者没有它走不了</p><ul class="cks"><li class="ck"><input type="checkbox" id="k-evus" data-k="evus"><div><label for="k-evus">她登记 EVUS</label><span class=price>31.75 美元</span><p>没登记上不了去美国的飞机。只用官网，约 20 分钟。</p><div class="links"><a href="https://www.evus.gov" target="_blank" rel="noopener">www.evus.gov</a></div></div></li><li class="ck"><input type="checkbox" id="k-lv" data-k="lv"><div><label for="k-lv">拉斯维加斯酒店，1/5 到 1/10</label><span class=price>£1,212 或 £863</span><p>Harrah’s 走到威尼斯人展区 10–20 分钟，房间一般，到店另付度假村费约 £212。Bluegreen Club 36 是一室套房，评分更高，去展馆要打车。</p></div></li><li class="ck"><input type="checkbox" id="k-la" data-k="la"><div><label for="k-la">洛杉矶酒店，12/31 到 1/3</label><span class=price>£436</span><p>Dunes Inn Sunset，好莱坞，8.2 分。选「12/30 前免费取消、12/28 前零付款」那间；£397 那间要预付，别选。</p><div class="links"><a href="https://www.booking.com/hotel/us/dunes-inn-sunset.zh-cn.html?checkin=2026-12-31&amp;checkout=2027-01-03&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=GBP" target="_blank" rel="noopener">去订</a></div></div></li><li class="ck"><input type="checkbox" id="k-sf" data-k="sf"><div><label for="k-sf">旧金山酒店，1/3 到 1/5</label><span class=price>£222</span><p>citizenM Union Square，8.8 分。1/1 前免费取消，到店付款。</p><div class="links"><a href="https://www.booking.com/hotel/us/citizenm-san-francisco-union-square.zh-cn.html?checkin=2027-01-03&amp;checkout=2027-01-05&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=GBP" target="_blank" rel="noopener">去订</a></div></div></li><li class="ck"><input type="checkbox" id="k-se" data-k="se"><div><label for="k-se">首尔酒店，12/30 一晚</label><span class=price>£136</span><p>Fraser Place Central Seoul，8.8 分，首尔站走 10–12 分钟。</p><div class="links"><a href="https://www.booking.com/searchresults.zh-cn.html?ss=Fraser+Place+Central+Seoul&amp;checkin=2026-12-30&amp;checkout=2026-12-31&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=GBP" target="_blank" rel="noopener">查价</a></div></div></li><li class="ck"><input type="checkbox" id="k-fly" data-k="fly"><div><label for="k-fly">后面四段机票</label><span class=price>约 £1,266</span><p>洛杉矶到旧金山、旧金山到拉斯维加斯、两人各自回家。</p><div class="links"><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAX%20to%20SFO%20on%202027-01-03&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">1/3</a><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20OAK%20to%20LAS%20on%202027-01-05&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">1/5</a><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAS%20to%20LHR%20on%202027-01-11&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">他回家</a><a href="https://www.google.com/travel/flights?q=one%20way%20flights%20from%20LAS%20to%20PVG%20on%202027-01-11&amp;curr=GBP&amp;hl=zh-CN" target="_blank" rel="noopener">她回家</a></div></div></li></ul></section><section><h2>等她选</h2><p class=sub>选好再订</p><ul class="cks"><li class="ck"><input type="checkbox" id="k-nye" data-k="nye"><div><label for="k-nye">跨年怎么过</label><p>Grand Park 倒数（免费），或环球影城看烟花（当天门票）。</p></div></li><li class="ck"><input type="checkbox" id="k-dinner" data-k="dinner"><div><label for="k-dinner">跨年晚饭，12/31 20:00</label><p>名额是 12 月 21 日看的，会变。</p><ul class="opts"><li><b>Orsa & Winston</b><span>$150</span><small>米其林一星，市中心，离倒数的地方近。首选</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Orsa%20%26%20Winston%20122%20W%204th%20St%20Los%20Angeles" target="_blank" rel="noopener">地图</a></li><li><b>Kato</b><span>$395</span><small>米其林二星，最隆重</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Kato%20Restaurant%20Los%20Angeles" target="_blank" rel="noopener">地图</a></li><li><b>République</b><span>$195</span><small>法餐，跨年套餐或单点</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Republique%20Los%20Angeles" target="_blank" rel="noopener">地图</a></li><li><b>Jemma Hollywood</b><span>单点</span><small>离酒店近，订位不用信用卡</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Jemma%20Hollywood%201717%20Vine%20St" target="_blank" rel="noopener">地图</a></li></ul></div></li><li class="ck"><input type="checkbox" id="k-uni" data-k="uni"><div><label for="k-uni">1/1 去不去环球影城</label><span class=price>约 155 美元一人</span><p>不去就换成海边，见 1 月 1 日。</p></div></li></ul></section><section><h2>出发前约好</h2><ul class="cks"><li class="ck"><input type="checkbox" id="k-alc" data-k="alc"><div><label for="k-alc">恶魔岛船票，1/5 白天</label><span class=price>约 48 美元一人</span><div class="links"><a href="https://alcatrazcitycruises.com/" target="_blank" rel="noopener">官网</a></div></div></li><li class="ck"><input type="checkbox" id="k-berk" data-k="berk"><div><label for="k-berk">伯克利导览，1/4 09:30</label><span class=price>免费</span><div class="links"><a href="https://visit.berkeley.edu/campus-tours/free-guided-walking-tours" target="_blank" rel="noopener">预约</a></div></div></li><li class="ck"><input type="checkbox" id="k-luma" data-k="luma"><div><label for="k-luma">CES 周边活动报名</label><span class=price>免费</span><p>五场，两个人各报一次，见「CES」。</p></div></li><li class="ck"><input type="checkbox" id="k-kr" data-k="kr"><div><label for="k-kr">韩国电子入境卡</label><span class=price>免费</span><p>到韩国前 3 天内填，也就是 12/27 以后。</p><div class="links"><a href="https://www.e-arrivalcard.go.kr" target="_blank" rel="noopener">e-arrivalcard.go.kr</a></div></div></li><li class="ck"><input type="checkbox" id="k-car" data-k="car"><div><label for="k-car">租车，1/10 到 1/11</label><span class=price>£62 起，不含保险</span><p>只在拉斯维加斯租；洛杉矶和旧金山坐地铁、打车。</p><div class="links"><a href="https://www.kayak.co.uk/cars/LAS/2027-01-10-10h/2027-01-11-18h?sort=price_a" target="_blank" rel="noopener">比价</a></div></div></li><li class="ck"><input type="checkbox" id="k-rock" data-k="rock"><div><label for="k-rock">红岩峡谷入园时段，1/10</label><span class=price>约 22 美元</span></div></li><li class="ck"><input type="checkbox" id="k-show" data-k="show"><div><label for="k-show">看秀的票，1/9 晚上</label><span class=price>约 99 美元起一人</span></div></li></ul></section>
+  <p class="note">打勾只记在这台手机上，另一台看不到。价格是 12 月 21 日查的，两人一间，以下单页面为准。</p>
+</section>
+<section class="tab" id="cost">
+  <h2 class="big">还要花约 £5,100–5,500</h2>
+  <p class="lead">两人合计。机票按单程经济舱，1 美元约 £0.75。</p>
+  <table><tbody><tr><td>首尔 1 晚</td><td>£136</td></tr><tr><td>洛杉矶 3 晚</td><td>£436</td></tr><tr><td>洛杉矶 → 旧金山</td><td>£288</td></tr><tr><td>旧金山 2 晚</td><td>£222</td></tr><tr><td>旧金山 → 拉斯维加斯</td><td>£148</td></tr><tr><td>拉斯维加斯 5 晚<small>按 Harrah’s，含度假村费</small></td><td>£1,424</td></tr><tr><td>1/10 多住一晚<small>估</small></td><td>£80</td></tr><tr><td>拉斯维加斯租车<small>含保险和油（估）、红岩峡谷门票</small></td><td>£170</td></tr><tr><td>他回伦敦</td><td>£343</td></tr><tr><td>她回上海<small>£461–514</small></td><td>£487</td></tr><tr><td>门票和 EVUS<small>环球影城、恶魔岛各两张，EVUS 一份</small></td><td>£328</td></tr>
+  <tr><td>吃饭和市内交通<small>估</small></td><td>£1,000–1,400</td></tr></tbody></table>
+  <h2>前半程的路费，每人</h2>
+  <p class="sub">现在再买的价格，不是当时实付的钱。</p>
+  <table><thead><tr><th>段</th><th>他</th><th>她</th></tr></thead><tbody><tr><td>伯明翰 → 伊斯坦布尔</td><td>£347</td><td>–</td></tr><tr><td>伊斯坦布尔 → 大兴</td><td>£902</td><td>–</td></tr><tr><td>大兴 → 成都</td><td>£165</td><td>–</td></tr><tr><td>上海 → 成都</td><td>–</td><td>£114</td></tr><tr><td>西昌 → 广州</td><td>£106</td><td>£106</td></tr><tr><td>广州 → 香港高铁</td><td>£22</td><td>£22</td></tr><tr><td>香港 → 首尔</td><td>£158</td><td>£158</td></tr><tr><td>首尔 → 洛杉矶</td><td>£744</td><td>£744</td></tr>
+  <tr class="sum"><td>合计</td><td>£2,444</td><td>£1,144</td></tr></tbody></table>
+  <p class="note">全程两人约 £8,600–9,000。没算伊斯坦布尔、成都、西昌、香港的住宿，成都到西昌的动车，行李费，看秀和购物。</p>
+</section>
 </main>
-<footer class="wrap">之前几条路线的比价（12 月 5–6 日的价格，已经不用了）：<a href="old.html">旧版页面</a></footer>
+<footer class="w">12 月 22 日更新　<a href="old.html">之前的路线比价</a></footer>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var chips=$$('.chip'),n=new Date(),p=function(x){return (x<10?'0':'')+x};
+  var today=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate());
+  var first=chips[0].dataset.date,last=chips[chips.length-1].dataset.date,cur=null;
+  chips.forEach(function(c){if(c.dataset.date===today){c.classList.add('today');c.querySelector('.wd').textContent='今天'}});
+  var start=today<first?chips[0]:today>last?chips[chips.length-1]:chips.filter(function(c){return c.dataset.date<=today}).pop();
+  var gap=Math.round((Date.parse(first)-Date.parse(today))/864e5);
+  if(gap===1)$('#count').textContent='明天出发';
+  else if(gap>1)$('#count').textContent='还有 '+gap+' 天出发';
+  else if(today<=last)$('#count').textContent='第 '+(1-gap)+' 天，共 '+chips.length+' 天';
+
+  function show(scroll){
+    var h=location.hash.slice(1),day=/^d-\d{4}$/.test(h)&&document.getElementById(h);
+    var tab=day||!/^(ces|book|cost)$/.test(h)?'days':h;
+    $$('.tab').forEach(function(t){t.classList.toggle('on',t.id===tab)});
+    $$('.tabs a').forEach(function(t){t.dataset.tab===tab?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
+    if(tab==='days'){
+      cur=day?h:cur||start.dataset.day;
+      $$('.day').forEach(function(d){d.classList.toggle('on',d.id===cur)});
+      chips.forEach(function(c){
+        if(c.dataset.day!==cur)return c.removeAttribute('aria-current');
+        c.setAttribute('aria-current','date');
+        var s=$('#strip');s.scrollLeft=c.offsetLeft-s.offsetLeft-(s.clientWidth-c.offsetWidth)/2;
+      });
+    }
+    if(scroll)window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',function(){show(true)});
+
+  var KEY='ces2027',saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=$$('input[data-k]');
+  function paint(){
+    boxes.forEach(function(b){b.closest('.ck').classList.toggle('done',b.checked)});
+    var open=$$('#book input[data-k]').filter(function(b){return !b.checked});
+    $('#left').textContent=open.length?'还有 '+open.length+' 件。订好就打勾。':'都办好了。';
+    var nx=$('#next');nx.hidden=!open.length;
+    if(open.length)nx.querySelector('b').textContent=open[0].closest('.ck').querySelector('label').textContent;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.dataset.k];
+    b.addEventListener('change',function(){saved[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}paint()});
+  });
+  paint();
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  show(true);
+})();
+</script>
 </body>
 </html>
