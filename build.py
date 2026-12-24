@@ -227,6 +227,9 @@ def booked():
             if d[5] is OK and h.endswith('起飞'):
                 fl = FLIGHT.search(p)
                 out += f'<li><a class="go" href="#{did(d[0])}"><span><b>{int(d[0][5:7])}/{int(d[0][8:])} {tm}　{h}</b>{f"<em class=fl>{fl[0]}</em>" if fl else ""}</span><i aria-hidden="true">›</i></a></li>'
+            elif '机票已订' in p:  # booked, but no departure time or flight number in the data
+                name = '他从北京大兴飞成都双流' if d[0] == '2026-12-25' else h
+                out += f'<li><a class="go" href="#{did(d[0])}"><span><b>{int(d[0][5:7])}/{int(d[0][8:])}　{name}</b></span><i aria-hidden="true">›</i></a></li>'
     return out
 def check(i, h, p, price='', l=(), extra=''):
     due = f' data-due="{DUE[i]}"' if i in DUE else ''
