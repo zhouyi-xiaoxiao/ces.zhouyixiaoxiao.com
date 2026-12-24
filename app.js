@@ -45,7 +45,9 @@
     $('#up-h').innerHTML=nx.querySelector('h3').innerHTML;
     $('#up-go').href='#'+art.id;
     var exact=/\d\d:\d\d/.test(tm);
-    $('#up-z').textContent=(g===0?'今天':g===1?'明天':(+date.slice(5,7))+' 月 '+(+date.slice(8))+' 日')+'，'+nx.dataset.zone+'时间'+(exact&&mine!==off?'（手机上是 '+at(end,mine).hm+'）':'');
+    // Today and tomorrow only when the phone and the place agree on the date; the phone's clock carries its date when that differs
+    var same=at(now,off).date===today,pe=at(end,mine),md=function(s){return (+s.slice(5,7))+' 月 '+(+s.slice(8))+' 日'};
+    $('#up-z').textContent=(same&&g===0?'今天':same&&g===1?'明天':md(date))+'，'+nx.dataset.zone+'时间'+(exact&&mine!==off?'（手机上是 '+(pe.date!==date?md(pe.date)+' ':'')+pe.hm+'）':'');
     var m=Math.ceil((end-now)/6e4),h=Math.floor(m/60);
     $('#left-time').textContent=!exact||/^到/.test(tm)?'':h>=48?'还有 '+Math.floor(h/24)+' 天':'还有 '+(h?h+' 小时 ':'')+(m%60)+' 分';
     var l=nx.querySelector('.links'),html=l?l.innerHTML:'';
