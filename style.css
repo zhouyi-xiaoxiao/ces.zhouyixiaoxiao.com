@@ -37,6 +37,15 @@ footer a{display:inline-block;padding:8px 0}
 .next{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--nob);color:var(--no);border-radius:12px;padding:11px 14px;text-decoration:none;margin-bottom:12px}
 .next span{font-size:14px}.next i,.cd i{font-style:normal;font-size:22px;line-height:1}
 
+.up{--c:var(--cn);background:var(--card);border-radius:16px;border-left:6px solid var(--c);padding:12px 14px 14px;margin-bottom:12px}
+.up .k{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute)}
+.up .k b{color:var(--ink)}.up .k span{font-variant-numeric:tabular-nums}
+.up .go{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;color:var(--ink);text-decoration:none;margin-top:2px}
+.up strong{font-size:28px;line-height:1.35;font-variant-numeric:tabular-nums}.up .go>span{font-size:19px;font-weight:600;line-height:1.45}
+.up .z{font-size:15px;color:var(--mute)}
+.fl{display:inline-block;font-style:normal;font-size:15px;font-weight:700;line-height:1.5;border:1.5px solid currentColor;border-radius:6px;padding:0 7px;white-space:nowrap}
+.st{display:inline-block;font-size:14px;font-weight:400;line-height:1.5;border-radius:6px;padding:0 8px;background:var(--askb);color:var(--ask);white-space:nowrap}
+.st.y{background:var(--okb);color:var(--ok)}
 .strip{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:2px 16px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .strip::-webkit-scrollbar{display:none}
 .chip{--c:var(--cn);flex:none;width:66px;background:var(--card);border-radius:12px;border-bottom:4px solid var(--c);padding:7px 2px 6px;text-align:center;text-decoration:none;color:var(--ink);line-height:1.3}
@@ -63,6 +72,14 @@ footer a{display:inline-block;padding:8px 0}
 @media (prefers-color-scheme:dark){.tm{color:var(--ink)}}
 .tl h3{font-size:17px;line-height:1.5}
 .tl p,.ck p{font-size:15px;color:var(--mute)}
+.tl li.tz{display:block;font-size:14px;color:var(--mute);padding:9px 0}
+.tl li.past .tm,.tl li.past h3{color:var(--mute);font-weight:400}
+.tl li.now{margin:0 -16px;padding-left:12px;padding-right:16px;border-left:4px solid var(--c);background:var(--bg)}
+.bk{background:var(--card);border-radius:16px;margin-top:10px;padding:0 16px}
+.bk li{padding:13px 0;border-top:1px solid var(--line)}.bk li:first-child{border-top:0}.bk p{font-size:15px;color:var(--mute)}
+.bk .go{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;color:var(--ink);text-decoration:none}
+.bk .go span{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.bk .go b{font-weight:600}.bk i{font-style:normal;font-size:22px;line-height:1;color:var(--mute)}
+#net:not(:empty){margin-bottom:4px}#net.off{color:var(--no);font-weight:600}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .links a,.opts a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;text-decoration:none;background:var(--card)}
 .pn{display:flex;justify-content:space-between;border-top:1px solid var(--line)}
@@ -124,9 +141,9 @@ td small{display:block;font-size:14px;color:var(--mute)}
   .chip{width:auto;display:grid;grid-template-columns:40px 50px 1fr;gap:6px;align-items:baseline;text-align:left;border-bottom:0;border-left:5px solid var(--c);border-radius:8px;padding:6px 10px}
   .chip b{font-size:16px}.chip .sh{display:none}.chip .full{display:block;font-size:15px}
   .daylist{position:sticky;top:72px}
-  .day header{padding:20px 24px}.tl{padding:6px 24px}.tl li{grid-template-columns:100px 1fr}
+  .day header{padding:20px 24px}.tl{padding:6px 24px}.tl li.now{margin:0 -24px;padding-left:20px;padding-right:24px}.tl li{grid-template-columns:100px 1fr}
   .booths{grid-template-columns:1fr 1fr}
   #book,#ces{max-width:760px}
 }
 html:not(.js) .strip{display:none}
-@media print{.tabs,.strip,.next,.pn,.links{display:none!important}.js .tab,.js .day{display:block!important}.day{break-inside:avoid}}
+@media print{.tabs,.strip,.next,.up,.pn,.links{display:none!important}.js .tab,.js .day{display:block!important}.day{break-inside:avoid}}

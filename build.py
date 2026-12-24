@@ -1,5 +1,7 @@
 """Builds index.html from the trip data below. Run: python3 build.py"""
 import html
+import re
+from datetime import datetime, timezone
 from urllib.parse import quote
 from pathlib import Path
 
@@ -11,6 +13,14 @@ def bk(p, i, o, t='去订'): return a(t, f'https://www.booking.com/{p}{"&" if "?
 UPDATED = '12 月 23 日'
 CITY = {'cn': '路上', 'hk': '香港', 'se': '首尔', 'la': '洛杉矶', 'sf': '旧金山', 'lv': '拉斯维加斯'}
 OK, NO, ASK = ('ok', '机票已订'), ('no', '机票还没订'), ('ask', '还没定')
+
+# Clock names and winter UTC offsets. No place on this trip changes its clock between 23 Dec and 13 Jan.
+ZONE = {'gb': ('伯明翰', 0), 'ist': ('伊斯坦布尔', 3), 'cn': ('北京', 8), 'hk': ('香港', 8), 'se': ('首尔', 9), 'la': ('洛杉矶', -8), 'sf': ('旧金山', -8), 'lv': ('拉斯维加斯', -8)}
+# Clock of each row where it is not simply the day's city
+CLOCK = {'2026-12-23': ['gb', 'ist'], '2026-12-24': ['ist', 'ist'], '2026-12-28': ['cn', 'cn'], '2026-12-30': ['hk', 'se', 'se', 'se'], '2026-12-31': ['se', 'se'] + ['la'] * 7, '2027-01-05': ['sf', 'sf', 'lv']}
+# When a row without an exact time stops being "next" (never shown on the page)
+UNTIL = {'早上': 10, '中午前': 12, '上午': 12, '白天': 18, '下午': 18, '傍晚': 19, '晚上': 24, '落地后': 24}
+CHOICE = ('不想去', '想早起')   # alternatives, never "next"
 
 # date, weekday, city key, short label, title, tag, [(time, title, text, links)]
 DAYS = [
@@ -45,7 +55,7 @@ DAYS = [
 ('2026-12-31', '四', 'la', '跨年', '首尔 → 洛杉矶，跨年', OK, [
   ('10:00 前', '离开首尔市区', '值机柜台起飞前 1 小时关闭。', [gmap('Incheon Airport Terminal 1')]),
   ('13:20', '仁川起飞', 'YP101。', []),
-  ('07:20', '到洛杉矶', '还是 12 月 31 日早上。下面都是洛杉矶时间。', [gmap('Los Angeles International Airport')]),
+  ('07:20', '到洛杉矶', '还是 12 月 31 日早上。', [gmap('Los Angeles International Airport')]),
   ('10:00', '酒店寄存行李', '吃早午饭。', [gmap('Dunes Inn Sunset 5625 Sunset Blvd Los Angeles')]),
   ('13:00', '格里菲斯天文台', '看好莱坞标志。这天只开 12:00–17:00。', [gmap('Griffith Observatory')]),
   ('15:00', '入住，睡到 18:45', '', []),
@@ -119,7 +129,6 @@ DAYS = [
 TODO = [
 ('现在就办', '越晚越贵，或者没有它走不了', [
   ('evus', '她登记 EVUS', '没登记上不了去美国的飞机。只用官网，约 20 分钟。', '31.75 美元', [a('www.evus.gov', 'https://www.evus.gov')]),
-  ('lv', '拉斯维加斯酒店，1-5 到 1-11：已订好', 'Golden Nugget，老城，Carson Tower 大床房。CES 免费班车 5 号线就在 Carson Tower 门口上车，会展中心和威尼斯人都到。到店另付度假村费约 312 美元，要带护照和信用卡。1 月 2 日以前免费取消。', '已订', [gmap('Golden Nugget Las Vegas')]),
   ('la', '洛杉矶酒店，12-31 到 1-3', 'Dunes Inn Sunset，好莱坞，8.2 分。选「12-30 前免费取消、12-28 前零付款」那间；£397 那间要预付，别选。', '£436', [bk('hotel/us/dunes-inn-sunset.zh-cn.html', '2026-12-31', '2027-01-03')]),
   ('sf', '旧金山酒店，1-3 到 1-5', 'citizenM Union Square，8.8 分。1-1 前免费取消，到店付款。', '£241', [bk('hotel/us/citizenm-san-francisco-union-square.zh-cn.html', '2027-01-03', '2027-01-05')]),
   ('se', '首尔酒店，12-30 一晚', 'Fraser Place Namdaemun，8.9 分，离首尔站约 1 公里。选大床房、12-27 前免费取消的。', '£137', [bk('hotel/kr/fraser-place-namdaemun.zh-cn.html', '2026-12-30', '2026-12-31')]),
@@ -140,6 +149,12 @@ TODO = [
   ('show', '看秀的票，1-9 晚上', '', '约 99 美元起一人', []),
 ]),
 ]
+BOOKED = [('拉斯维加斯酒店，1-5 到 1-11', 'Golden Nugget，老城，Carson Tower 大床房。CES 免费班车 5 号线就在 Carson Tower 门口上车，会展中心和威尼斯人都到。到店另付度假村费约 312 美元，要带护照和信用卡。1 月 2 日以前免费取消。', [gmap('Golden Nugget Las Vegas')])]
+# Nights in the booked hotel, shown on each of those days
+STAY = {f'2027-01-{n:02}': ('Golden Nugget', gmap('Golden Nugget Las Vegas')) for n in range(5, 11)}
+# Last day each open item still matters; after that it no longer counts as "to do"
+DUE = {'evus': '2026-12-31', 'la': '2026-12-31', 'sf': '2027-01-03', 'se': '2026-12-30', 'fly': '2027-01-11', 'kali': '2026-12-31', 'dinner': '2026-12-31', 'uni': '2027-01-01',
+       'alc': '2027-01-05', 'berk': '2027-01-04', 'luma': '2027-01-08', 'kr': '2026-12-30', 'car': '2027-01-10', 'rock': '2027-01-10', 'show': '2027-01-09'}
 DINNER = [
   ('Gable', '好莱坞，五道菜，送一杯香槟。没有星', '$175', 'Gable Hollywood Roosevelt 7000 Hollywood Blvd'),
   ('LA Prime', '市中心 35 楼看夜景，老派牛排馆。没有星', '$195', 'LA Prime Westin Bonaventure Los Angeles'),
@@ -167,15 +182,55 @@ def md(d): return f'{int(d[5:7])} 月 {int(d[8:])} 日'
 def chip(d):
     dt, wd, c, short, title, tag, _ = d
     return f'<a class="chip c-{c}" href="#{did(dt)}" data-day="{did(dt)}" data-date="{dt}"><span class="wd">周{wd}</span><b>{int(dt[5:7])}/{int(dt[8:])}</b><span class="sh">{short}</span><span class="full">{title}</span></a>'
+def cut(dt, tm, off, nxt):
+    """UTC time after which a row is over, as epoch seconds; None for alternatives."""
+    base = datetime.fromisoformat(dt).replace(tzinfo=timezone.utc).timestamp() - off * 3600
+    if tm in CHOICE: return None
+    c = re.search(r'(\d\d):(\d\d)', tm)
+    if c: return int(base + int(c[1]) * 3600 + int(c[2]) * 60)
+    end = base + UNTIL[tm] * 3600
+    return int(min(end, nxt - 3600) if nxt else end)
+def diff(x, y):
+    n = ZONE[x][1] - ZONE[y][1]
+    return f'比{ZONE[y][0]}{"早" if n > 0 else "晚"} {abs(n)} 小时' if n else f'和{ZONE[y][0]}一样'
+FLIGHT = re.compile(r'\b(?:CZ|YP)\d+\b')
 def day(i, d):
     dt, wd, c, short, title, tag, items = d
     t = f'<span class="tag {tag[0]}">{tag[1]}</span>' if tag else ''
-    rows = ''.join(f'<li><span class="tm">{tm}</span><div><h3>{h}</h3>{f"<p>{p}</p>" if p else ""}{links(l)}</div></li>' for tm, h, p, l in items)
+    zs = CLOCK.get(dt, [c] * len(items))
+    assert len(zs) == len(items), dt
+    rows, was = '', None
+    for k, (tm, h, p, l) in enumerate(items):
+        z = zs[k]; off = ZONE[z][1]
+        if z != was:
+            near = '' if z == 'cn' else f'，{diff(z, was or "cn")}'
+            if was is None or ZONE[was][1] != off: rows += f'<li class="tz">{"以下" if was is None else "从这里起"}是{ZONE[z][0]}时间{near}</li>'
+            was = z
+        nxt = None
+        if k + 1 < len(items) and re.search(r'\d\d:\d\d', items[k+1][0]): nxt = cut(dt, items[k+1][0], ZONE[zs[k+1]][1], None)
+        end = cut(dt, tm, off, nxt)
+        fl = FLIGHT.search(p)
+        if fl: l = l + [a('航班动态', 'https://www.google.com/search?q=' + fl[0])]
+        ev = next((e[0] for e in EVENTS if any(e[4] in x for x in l)), None)
+        badge = (f' <span class="fl">{fl[0]}</span>' if fl else '') + (f' <span class="st" data-for="{ev}">要报名</span>' if ev else '')
+        attr = f' data-end="{end}" data-off="{off}" data-zone="{ZONE[z][0]}"' if end else ''
+        rows += f'<li{attr}><span class="tm">{tm}</span><div><h3>{h}{badge}</h3>{f"<p>{p}</p>" if p and not (fl and p == fl[0] + "。") else ""}{links(l)}</div></li>'
+    if dt in STAY: rows += f'<li class="stay"><span class="tm">今晚住</span><div><h3>{STAY[dt][0]}</h3>{links([STAY[dt][1]])}</div></li>'
     pv = f'<a href="#{did(DAYS[i-1][0])}">‹ 前一天</a>' if i else '<span></span>'
     nx = f'<a href="#{did(DAYS[i+1][0])}">后一天 ›</a>' if i + 1 < len(DAYS) else '<span></span>'
     return f'<article class="day c-{c}" id="{did(dt)}"><header><p>{md(dt)}　周{wd}　{CITY[c]}</p><h2>{title}</h2>{t}</header><ol class="tl">{rows}</ol><nav class="pn" aria-label="前后一天">{pv}{nx}</nav></article>'
+# Booked flights: the rows with a departure on days tagged OK
+def booked():
+    out = ''.join(f'<li><b>{n}</b><p>{p}</p>{links(l)}</li>' for n, p, l in BOOKED)
+    for d in DAYS:
+        for tm, h, p, l in d[6]:
+            if d[5] is OK and h.endswith('起飞'):
+                fl = FLIGHT.search(p)
+                out += f'<li><a class="go" href="#{did(d[0])}"><span><b>{int(d[0][5:7])}/{int(d[0][8:])} {tm}　{h}</b>{f"<em class=fl>{fl[0]}</em>" if fl else ""}</span><i aria-hidden="true">›</i></a></li>'
+    return out
 def check(i, h, p, price='', l=(), extra=''):
-    return f'<li class="ck"><input type="checkbox" id="k-{i}" data-k="{i}"><div><label for="k-{i}">{h}</label>{f"<span class=price>{price}</span>" if price else ""}{f"<p>{p}</p>" if p else ""}{extra}{links(l)}</div></li>'
+    due = f' data-due="{DUE[i]}"' if i in DUE else ''
+    return f'<li class="ck"><input type="checkbox" id="k-{i}" data-k="{i}"{due}><div><label for="k-{i}">{h}</label>{f"<span class=price>{price}</span>" if price else ""}{f"<p>{p}</p>" if p else ""}{extra}{links(l)}</div></li>'
 dinner = '<ul class="opts">' + ''.join(f'<li><b>{n}</b><span>{p}</span><small>{w}</small>{gmap(q)}</li>' for n, w, p, q in DINNER) + '</ul>'
 todo = ''.join(f'<section><h2>{g}</h2>{f"<p class=sub>{s}</p>" if s else ""}<ul class="cks">' + ''.join(check(i, h, p, pr, l, dinner if i == 'dinner' else '') for i, h, p, pr, l in it) + '</ul></section>' for g, s, it in TODO)
 events = '<ul class="cks">' + ''.join(check(i, n, f'{w}<br>{p}', '', [a('去报名', u)]) for i, w, n, p, u in EVENTS) + '</ul>'
@@ -201,6 +256,11 @@ page = f'''<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <title>CES 2027 行程</title>
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#10161c" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="行程">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
 {(here / 'style.css').read_text(encoding='utf-8')}</style>
 </head>
@@ -210,7 +270,8 @@ page = f'''<!doctype html>
 <nav class="tabs" aria-label="页面"><div class="w">{nav}</div></nav>
 <main class="w">
 <section class="tab" id="days">
-  <a class="next" id="next" href="#book" hidden><span>先办这件</span><b></b><i aria-hidden="true">›</i></a>
+  <section class="up" id="up" aria-label="下一件" hidden><p class="k"><b>下一件</b><span id="left-time"></span></p><a class="go" id="up-go" href="#days"><strong id="up-tm"></strong><span id="up-h"></span></a><p class="z" id="up-z"></p><div class="links" id="up-l"></div></section>
+  <a class="next" id="next" href="#book" hidden><span>还没办</span><b></b><i aria-hidden="true">›</i></a>
   <div class="daywrap"><div class="strip" id="strip" aria-label="选日期">{''.join(chip(d) for d in DAYS)}</div>
   <div class="daylist">{''.join(day(i, d) for i, d in enumerate(DAYS))}</div></div>
 </section>
@@ -242,6 +303,7 @@ page = f'''<!doctype html>
   <h2 class="big">要订的</h2>
   <p class="lead" id="left">订好就打勾。</p>
   {todo}
+  <section><h2>已经订好的</h2><ul class="bk">{booked()}</ul></section>
   <p class="note">打勾只记在这台手机上，另一台看不到。价格是 12 月 21 日查的，两人一间，以下单页面为准。</p>
 </section>
 <section class="tab" id="cost">
@@ -256,14 +318,13 @@ page = f'''<!doctype html>
   <p class="note">全程两人约 £{r(sub+1000+him+her)}–{r(sub+1400+him+her)}。没算伊斯坦布尔、成都、西昌、香港的住宿，成都到西昌的动车，行李费，看秀和购物。</p>
 </section>
 </main>
-<footer class="w">{UPDATED}更新　<a href="old.html">之前的路线比价</a></footer>
+<footer class="w"><p id="net" role="status"></p>{UPDATED}更新　<a href="old.html">之前的路线比价</a></footer>
 <script>
 {(here / 'app.js').read_text(encoding='utf-8')}</script>
 </body>
 </html>
 '''
 # Dates in running text: 1-6 -> 1/6. Tags, scripts and styles are left alone.
-import re
 parts = re.split(r'(<script.*?</script>|<style.*?</style>|<[^>]+>)', page, flags=re.S)
 page = ''.join(x if x.startswith('<') else re.sub(r'(?<![\d-])(1[0-2]|[1-9])-([0-3]?\d)(?![\d-])', r'\1/\2', x) for x in parts)
 (here / 'index.html').write_text(page, encoding='utf-8')

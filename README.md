@@ -4,7 +4,8 @@ A private planning page for one trip, written in Chinese for the people travelli
 
 ## What it does
 
-- Opens on today's date and shows one day at a time, with map and booking links.
+- Opens on today and the next thing to do, with a countdown in the right time zone. One day at a time, with map and booking links; swipe to change day.
+- Works without a network once it has been opened online. On a phone it can be added to the home screen.
 - Has a CES page: what to see each day, side events, booth numbers and on-site tips.
 - Has a booking checklist. Ticks are kept in the browser's local storage and are not sent anywhere.
 - Lists costs. Fares and room rates are snapshots from the day they were checked.
@@ -16,6 +17,7 @@ A private planning page for one trip, written in Chinese for the people travelli
 | `build.py` | The trip data and the page template; writes `index.html` |
 | `style.css`, `app.js` | Styles and script, inlined into `index.html` by the build |
 | `index.html` | The built page. Edit `build.py` instead of this file |
+| `sw.js`, `manifest.webmanifest`, `icon-*.png` | Offline copy and home-screen icon. They hold no trip data |
 | `old.html`, `itin.js` | The earlier page comparing route options, kept for reference |
 | `CNAME`, `.nojekyll` | GitHub Pages settings |
 
