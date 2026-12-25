@@ -17,6 +17,7 @@ A private planning page for one trip, written in Chinese for the people travelli
 | `build.py` | The trip data and the page template; writes `index.html` |
 | `style.css`, `app.js` | Styles and script, inlined into `index.html` by the build |
 | `index.html` | The built page. Edit `build.py` instead of this file |
+| `test_build.py` | Checks that `index.html` is up to date and that no booked flight is missing from the list. Run `python3 test_build.py` |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Offline copy and home-screen icon. They hold no trip data |
 | `old.html`, `itin.js` | The earlier page comparing route options, kept for reference |
 | `CNAME`, `.nojekyll` | GitHub Pages settings |
